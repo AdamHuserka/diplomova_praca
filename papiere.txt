@@ -1,0 +1,5 @@
+Generating Software Architecture Description from Source Code using Reverse Engineering and Large Language Model - https://arxiv.org/html/2511.05165
+Codified Context: Infrastructure for AI Agents in a Complex Codebase - https://arxiv.org/pdf/2602.20478
+Theory of Code Space: Do Code Agents Understand Software Architecture - https://arxiv.org/pdf/2603.00601
+
+
