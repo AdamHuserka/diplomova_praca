@@ -21,7 +21,7 @@ Hlavnou témou tejto práce je preskúmať možnosti automatizovanej alebo poloa
 
 
 ## Odkazy
-Link k repozitáru Cindy: [GitHub](https://github.com/AdamHuserka/cinderella/tree/huserka-diplomovka)
+Link k repozitáru Cindy: [GitHub](https://github.com/AdamHuserka/cinderella/tree/huserka-diplomovka) (súkromný repozitár)
 
 
 ## Denník
