@@ -21,8 +21,8 @@ Porozumenie architektúry neznámeho alebo staršieho systému je nevyhnutné pr
 Hlavnou témou tejto práce je preskúmať možnosti automatizovanej alebo poloautomatizovanej identifikácie, extrakcie a dedukcie na úrovni softvérovej architektúry.
 
 ## Odkazy
-Link k repozitáru Cindy: [GitHub](https://github.com/AdamHuserka/cinderella/tree/huserka-diplomovka) (súkromný repozitár)
 
+Link k repozitáru Cindy: [GitHub](https://github.com/AdamHuserka/cinderella/tree/huserka-diplomovka) (súkromný repozitár)
 
 ## Denník
 
@@ -42,13 +42,13 @@ Link k repozitáru Cindy: [GitHub](https://github.com/AdamHuserka/cinderella/tre
 
 ### 15.10.2026: Prezentovanie aktuálneho stavu školiteľovi, zmena trajektórie a venovanie sa skúmaniu ontológií a ich spojeniu s identifikáciou architektúry a AI
 
-### 22.10.2026: Študovanie špecifikácie KDM - potenciálny základ pre ontológiu <br> [Theory of Code Space: Do Code Agents Understand Software Architecture?](https://arxiv.org/pdf/2603.00601)
+### 22.10.2026: Študovanie špecifikácie KDM - potenciálny základ pre ontológiu <br> [OMG KDM](https://www.omg.org/spec/KDM/1.4)
 
 ### 01.11.2026: Študovanie špecifikácie KDM - špecifikáciu sme vybrali ako základ našich budúcich ontológií
 
-### 02.11.2026: Študovanie jazykov RDF, RDFS, OWL - zápisy ontológií
+### 02.11.2026: Študovanie jazykov RDF, RDFS, OWL - zápisy ontológií <br> [OWL 2](https://www.w3.org/TR/owl2-overview/)
 
-### 10.11.2026: Stiahnutie nástroja Protegé, v ktorom sa zobrazujú ontológie
+### 10.11.2026: Stiahnutie nástroja Protegé, v ktorom sa zobrazujú ontológie <br> [Protegé](https://protege.stanford.edu/)
 
 ### 20.11.2026: Pokus o vytvorenie prvej ontológie založenej na KDM
 
