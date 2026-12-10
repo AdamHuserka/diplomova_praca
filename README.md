@@ -21,8 +21,8 @@ Porozumenie architektúry neznámeho alebo staršieho systému je nevyhnutné pr
 Hlavnou témou tejto práce je preskúmať možnosti automatizovanej alebo poloautomatizovanej identifikácie, extrakcie a dedukcie na úrovni softvérovej architektúry.
 
 ## Odkazy
+Link k repozitáru Cindy: [GitHub](https://github.com/AdamHuserka/cinderella/tree/huserka-diplomovka) (súkromný repozitár)
 
-Link k repozitáru Cindy: [GitHub](https://github.com/AdamHuserka/cinderella/tree/huserka-diplomovka)
 
 ## Denník
 
