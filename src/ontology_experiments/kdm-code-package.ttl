@@ -1,0 +1,1522 @@
+# =============================================================================
+# KDM 1.4 -- Code Package (specification chapter 12) as an OWL 2 ontology
+#
+# Source   : OMG Architecture-Driven Modernization: Knowledge Discovery
+#            Meta-Model (KDM) v1.4, formal/2016-09-01,
+#            https://www.omg.org/spec/KDM/1.4/PDF  (Code package)
+#            Structure, inheritance, attributes, enumerations and relationship
+#            end types follow the normative code.xsd / core.xsd / kdm.xsd.
+#            Definitions (rdfs:comment) are short paraphrases, not spec text.
+#
+# Modelling conventions
+#   * Each MOF class is an owl:Class; spec generalizations are rdfs:subClassOf.
+#   * KDM relationships are reified, as in KDM: an instance of e.g. code:Extends
+#     is linked to its two ends with core:from and core:to. Per-relationship
+#     end types are owl:allValuesFrom restrictions on those two properties.
+#   * Owned association ends (containment) are object properties; per-class
+#     range narrowing is expressed with owl:allValuesFrom restrictions.
+#   * MOF enumerations are closed owl:Class enumerations (owl:oneOf) with named
+#     individuals, e.g. code:ExportKind_public.
+#   * Attributes typed Boolean/Integer/String in the spec map to xsd types.
+# =============================================================================
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix kdmx: <http://example.org/kdm/meta#> .
+@prefix core: <http://example.org/kdm/core#> .
+@prefix kdm: <http://example.org/kdm/kdm#> .
+@prefix action: <http://example.org/kdm/action#> .
+@prefix code: <http://example.org/kdm/code#> .
+
+<http://example.org/kdm/code> a owl:Ontology ;
+    dcterms:title "KDM 1.4 Code Package"@en ;
+    dcterms:description "OWL 2 rendering of the Code package of the OMG Knowledge Discovery Meta-Model (KDM) 1.4: the program elements (modules, control and data elements, datatypes, templates, preprocessor directives, comments, namespaces) and the code relationships among them."@en ;
+    dcterms:source <https://www.omg.org/spec/KDM/1.4/PDF> ;
+    dcterms:rights "Derived from OMG KDM 1.4 (formal/2016-09-01). KDM is (c) its respective copyright holders and the Object Management Group."@en ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:seeAlso <https://www.omg.org/spec/KDM/1.4> .
+
+# =============================================================================
+# Annotation vocabulary
+# =============================================================================
+
+kdmx:specSection a owl:AnnotationProperty ;
+    rdfs:comment "Section number of the KDM 1.4 specification that defines the term."@en .
+kdmx:kdmPackage a owl:AnnotationProperty ;
+    rdfs:comment "KDM package that owns the term (Core, kdm, Action, Code)."@en .
+kdmx:specAbstract a owl:AnnotationProperty ;
+    rdfs:comment "True if the specification marks the class abstract."@en .
+kdmx:specGeneric a owl:AnnotationProperty ;
+    rdfs:comment "True if the specification marks the class '(generic)'. Marked '(generic)' in the specification: a concrete class that can be instantiated directly and refined with KDM stereotypes for language- or platform-specific concepts."@en .
+kdmx:xsdName a owl:AnnotationProperty ;
+    rdfs:comment "Name of the class in the normative XSD where it differs from the specification text."@en .
+kdmx:kdmName a owl:AnnotationProperty ;
+    rdfs:comment "Original attribute name in the KDM specification where the OWL property name differs."@en .
+kdmx:reviewNote a owl:AnnotationProperty ;
+    rdfs:comment "Caveat on a definition that was not confirmed against the specification text."@en .
+skos:altLabel a owl:AnnotationProperty .
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+dcterms:rights a owl:AnnotationProperty .
+
+# =============================================================================
+# A. Stubs for packages the Code package depends on (Core, kdm, Action)
+# =============================================================================
+
+core:Element a owl:Class ;
+    rdfs:label "Element"@en ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract root of all KDM meta-model elements."@en ;
+    kdmx:specSection "9.3.1" ;
+    kdmx:kdmPackage "Core" ;
+    kdmx:specAbstract true .
+
+core:AnnotatableElement a owl:Class ;
+    rdfs:label "AnnotatableElement"@en ;
+    rdfs:subClassOf core:Element ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract element that can carry annotations and attributes."@en ;
+    kdmx:specSection "9.3.2" ;
+    kdmx:kdmPackage "Core" ;
+    kdmx:specAbstract true .
+
+core:ExtendableElement a owl:Class ;
+    rdfs:label "ExtendableElement"@en ;
+    rdfs:subClassOf core:AnnotatableElement ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract element that can additionally carry stereotypes and tagged values (KDM's light-weight extension mechanism)."@en ;
+    kdmx:specSection "9.3.4" ;
+    kdmx:kdmPackage "Core" ;
+    kdmx:specAbstract true .
+
+core:ModelElement a owl:Class ;
+    rdfs:label "ModelElement"@en ;
+    rdfs:subClassOf core:ExtendableElement ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract base of the elements that make up KDM models."@en ;
+    kdmx:specSection "9.3.6" ;
+    kdmx:kdmPackage "Core" ;
+    kdmx:specAbstract true .
+
+core:KDMEntity a owl:Class ;
+    rdfs:label "KDMEntity"@en ;
+    rdfs:subClassOf core:ModelElement ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract meta-model element for a thing of significance in the analyzed system; it has a name and is an endpoint of relationships."@en ;
+    kdmx:specSection "9.4.1" ;
+    kdmx:kdmPackage "Core" ;
+    kdmx:specAbstract true .
+
+core:KDMRelationship a owl:Class ;
+    rdfs:label "KDMRelationship"@en ;
+    rdfs:subClassOf core:ModelElement ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract binary, directed association between two KDM entities, reified as an element with a 'from' and a 'to' end."@en ;
+    kdmx:specSection "9.5.1" ;
+    kdmx:kdmPackage "Core" ;
+    kdmx:specAbstract true .
+
+kdm:FrameworkElement a owl:Class ;
+    rdfs:label "FrameworkElement"@en ;
+    rdfs:subClassOf core:ModelElement ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract base of the framework elements (segments, models) that organize KDM facts."@en ;
+    kdmx:specSection "10.3.1" ;
+    kdmx:kdmPackage "kdm" ;
+    kdmx:specAbstract true .
+
+kdm:KDMModel a owl:Class ;
+    rdfs:label "KDMModel"@en ;
+    rdfs:subClassOf kdm:FrameworkElement ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract container for one KDM model, i.e. the facts of one KDM domain (one architectural view)."@en ;
+    kdmx:specSection "10.3.2" ;
+    kdmx:kdmPackage "kdm" ;
+    kdmx:specAbstract true .
+
+action:AbstractActionRelationship a owl:Class ;
+    rdfs:label "AbstractActionRelationship"@en ;
+    rdfs:subClassOf core:KDMRelationship ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Abstract superclass of the relationships defined in the Action package."@en ;
+    kdmx:specSection "13.3.2" ;
+    kdmx:kdmPackage "Action" ;
+    kdmx:specAbstract true .
+
+action:ControlFlow a owl:Class ;
+    rdfs:label "ControlFlow"@en ;
+    rdfs:subClassOf action:AbstractActionRelationship ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Generic control-flow relationship between action elements."@en ;
+    kdmx:specSection "13.5.1" ;
+    kdmx:kdmPackage "Action" ;
+    kdmx:specGeneric true .
+
+action:EntryFlow a owl:Class ;
+    rdfs:label "EntryFlow"@en ;
+    rdfs:subClassOf action:ControlFlow ;
+    rdfs:comment "Stub: minimal declaration of a class owned by another KDM package; Control flow from a code element to the first action executed when it is entered. Referenced by AbstractCodeElement.entryFlow."@en ;
+    kdmx:specSection "13.5.2" ;
+    kdmx:kdmPackage "Action" .
+
+core:name a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( core:KDMEntity kdm:FrameworkElement ) ] ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Name of an entity or framework element."@en ;
+    kdmx:kdmPackage "Core" .
+
+core:from a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "from"@en ;
+    rdfs:domain core:KDMRelationship ;
+    rdfs:range core:KDMEntity ;
+    rdfs:comment "Origin (source end) of a relationship."@en ;
+    kdmx:kdmPackage "Core" .
+
+core:to a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "to"@en ;
+    rdfs:domain core:KDMRelationship ;
+    rdfs:range core:KDMEntity ;
+    rdfs:comment "Target end of a relationship."@en ;
+    kdmx:kdmPackage "Core" .
+
+core:outbound a owl:ObjectProperty ;
+    rdfs:label "outbound"@en ;
+    owl:inverseOf core:from ;
+    rdfs:domain core:KDMEntity ;
+    rdfs:range core:KDMRelationship ;
+    rdfs:comment "Relationships that originate at an entity. Convenience inverse of core:from, mirroring the in/out end naming described in section 6.1.1."@en ;
+    kdmx:kdmPackage "Core" .
+
+core:inbound a owl:ObjectProperty ;
+    rdfs:label "inbound"@en ;
+    owl:inverseOf core:to ;
+    rdfs:domain core:KDMEntity ;
+    rdfs:range core:KDMRelationship ;
+    rdfs:comment "Relationships that end at an entity. Convenience inverse of core:to, mirroring the in/out end naming described in section 6.1.1."@en ;
+    kdmx:kdmPackage "Core" .
+
+# =============================================================================
+# B. Code package classes (spec sections 12.3 - 12.27)
+# =============================================================================
+
+# --- 12.3.1 CodeModel
+code:CodeModel a owl:Class ;
+    rdfs:label "CodeModel"@en ;
+    rdfs:subClassOf kdm:KDMModel ;
+    rdfs:comment "KDM model (architectural view) holding the facts of the Code domain: the named program elements of the analyzed system and the structural relationships among them. It owns the top-level code elements."@en ;
+    kdmx:specSection "12.3.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.3.2 AbstractCodeElement
+code:AbstractCodeElement a owl:Class ;
+    rdfs:label "AbstractCodeElement"@en ;
+    rdfs:subClassOf core:KDMEntity ;
+    rdfs:comment "Abstract superclass of every entity defined in the Code package. A code element can carry comments, own outgoing code relationships and, through the Action package, an entry flow."@en ;
+    kdmx:specSection "12.3.2" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specAbstract true .
+
+# --- 12.3.3 AbstractCodeRelationship
+code:AbstractCodeRelationship a owl:Class ;
+    rdfs:label "AbstractCodeRelationship"@en ;
+    rdfs:subClassOf core:KDMRelationship ;
+    rdfs:comment "Abstract superclass of all relationships defined in the Code package."@en ;
+    kdmx:specSection "12.3.3" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specAbstract true .
+
+# --- 12.3.4 CodeItem
+code:CodeItem a owl:Class ;
+    rdfs:label "CodeItem"@en ;
+    rdfs:subClassOf code:AbstractCodeElement ;
+    rdfs:comment "Abstract superclass of the named program elements of a system: computational objects, datatypes, modules, namespaces and the generic CodeElement extension point."@en ;
+    kdmx:specSection "12.3.4" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specAbstract true .
+
+# --- 12.3.5 ComputationalObject
+code:ComputationalObject a owl:Class ;
+    rdfs:label "ComputationalObject"@en ;
+    rdfs:subClassOf code:CodeItem ;
+    rdfs:comment "Code item that takes part in computation: either a control element (executable behavior) or a data element (storage, member, parameter, item, index or value)."@en ;
+    kdmx:specSection "12.3.5" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.3.6 Datatype
+code:Datatype a owl:Class ;
+    rdfs:label "Datatype"@en ;
+    rdfs:subClassOf code:CodeItem ;
+    rdfs:comment "Code item describing a type of data. Parent of the primitive, enumerated, composite, derived, defined, class, interface, signature and template types."@en ;
+    kdmx:specSection "12.3.6" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.5.1 Module
+code:Module a owl:Class ;
+    rdfs:label "Module"@en ;
+    rdfs:subClassOf code:CodeItem ;
+    rdfs:comment "Named logical or physical grouping of code elements that is discrete with respect to compiling, combining or loading. Generic parent of compilation units, packages, assemblies and language units; owns its contents through codeElement."@en ;
+    kdmx:specSection "12.5.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.5.2 CompilationUnit
+code:CompilationUnit a owl:Class ;
+    rdfs:label "CompilationUnit"@en ;
+    rdfs:subClassOf code:Module ;
+    rdfs:comment "Module corresponding to one unit of compilation, such as a source file or translation unit handed to a compiler."@en ;
+    kdmx:specSection "12.5.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.5.3 SharedUnit
+code:SharedUnit a owl:Class ;
+    rdfs:label "SharedUnit"@en ;
+    rdfs:subClassOf code:CompilationUnit ;
+    rdfs:comment "Compilation unit intended to be shared by other units rather than compiled on its own, such as a C header file or a COBOL copybook."@en ;
+    kdmx:specSection "12.5.3" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.5.4 LanguageUnit
+code:LanguageUnit a owl:Class ;
+    rdfs:label "LanguageUnit"@en ;
+    rdfs:subClassOf code:Module ;
+    rdfs:comment "Module gathering elements supplied by the programming language itself (for example built-in types) rather than by the analyzed code."@en ;
+    kdmx:specSection "12.5.4" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.5.5 CodeAssembly
+code:CodeAssembly a owl:Class ;
+    rdfs:label "CodeAssembly"@en ;
+    rdfs:subClassOf code:Module ;
+    rdfs:comment "Module grouping compilation units into a larger deployable or linkable collection such as a library, executable or .NET-style assembly."@en ;
+    kdmx:specSection "12.5.5" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.5.6 Package
+code:Package a owl:Class ;
+    rdfs:label "Package"@en ;
+    rdfs:subClassOf code:Module ;
+    rdfs:comment "Module representing a language-level package, as found in Java."@en ;
+    kdmx:specSection "12.5.6" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.6.1 ControlElement
+code:ControlElement a owl:Class ;
+    rdfs:label "ControlElement"@en ;
+    rdfs:subClassOf code:ComputationalObject ;
+    rdfs:comment "Computational object representing executable behavior. Generic parent of callable units and methods; refers to its signature through 'type' and may own nested code elements."@en ;
+    kdmx:specSection "12.6.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.6.2 CallableUnit
+code:CallableUnit a owl:Class ;
+    rdfs:label "CallableUnit"@en ;
+    rdfs:subClassOf code:ControlElement ;
+    rdfs:comment "Stand-alone callable element such as a procedure, function, subroutine or program, classified by a CallableKind and optionally static."@en ;
+    kdmx:specSection "12.6.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.6.4 MethodUnit
+code:MethodUnit a owl:Class ;
+    rdfs:label "MethodUnit"@en ;
+    rdfs:subClassOf code:ControlElement ;
+    rdfs:comment "Callable element belonging to a class or interface: a method, constructor, destructor or operator, with export (visibility), static, final, virtual and abstract modifiers."@en ;
+    kdmx:specSection "12.6.4" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.7.1 DataElement
+code:DataElement a owl:Class ;
+    rdfs:label "DataElement"@en ;
+    rdfs:subClassOf code:ComputationalObject ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:codeElement ; owl:allValuesFrom code:Datatype ] ;
+    rdfs:comment "Computational object representing data. Generic parent of storable units, items, indexes, members, parameters and values; refers to its datatype through 'type' and may own datatype definitions."@en ;
+    kdmx:specSection "12.7.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.7.2 StorableUnit
+code:StorableUnit a owl:Class ;
+    rdfs:label "StorableUnit"@en ;
+    rdfs:subClassOf code:DataElement ;
+    rdfs:comment "Variable or other named storage location, classified by a StorableKind (global, local, external, register)."@en ;
+    kdmx:specSection "12.7.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.7.4 ItemUnit
+code:ItemUnit a owl:Class ;
+    rdfs:label "ItemUnit"@en ;
+    rdfs:subClassOf code:DataElement ;
+    rdfs:comment "Component of a composite or derived datatype, for example a field of a record or the element type of an array or pointer."@en ;
+    kdmx:specSection "12.7.4" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.7.5 IndexUnit
+code:IndexUnit a owl:Class ;
+    rdfs:label "IndexUnit"@en ;
+    rdfs:subClassOf code:DataElement ;
+    rdfs:comment "Index of an array type; its type describes the domain of the index."@en ;
+    kdmx:specSection "12.7.5" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.7.6 MemberUnit
+code:MemberUnit a owl:Class ;
+    rdfs:label "MemberUnit"@en ;
+    rdfs:subClassOf code:DataElement ;
+    rdfs:comment "Data member (field or attribute) of a class unit, with export (visibility), static and final modifiers."@en ;
+    kdmx:specSection "12.7.6" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.7.7 ParameterUnit
+code:ParameterUnit a owl:Class ;
+    rdfs:label "ParameterUnit"@en ;
+    rdfs:subClassOf code:DataElement ;
+    rdfs:comment "Formal parameter of a Signature, with a passing kind (ParameterKind), a position and an optional final modifier. Also used for return values and exceptions."@en ;
+    kdmx:specSection "12.7.7" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.8.1 ValueElement
+code:ValueElement a owl:Class ;
+    rdfs:label "ValueElement"@en ;
+    rdfs:subClassOf code:DataElement ;
+    rdfs:comment "Data element representing a value. Generic parent of Value and ValueList."@en ;
+    kdmx:specSection "12.8.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.8.2 Value
+code:Value a owl:Class ;
+    rdfs:label "Value"@en ;
+    rdfs:subClassOf code:ValueElement ;
+    rdfs:comment "A single value, such as a literal constant or an enumeration literal."@en ;
+    kdmx:specSection "12.8.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.8.3 ValueList
+code:ValueList a owl:Class ;
+    rdfs:label "ValueList"@en ;
+    rdfs:subClassOf code:ValueElement ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:valueElement ; owl:allValuesFrom code:ValueElement ] ;
+    rdfs:comment "List of value elements, such as an array or record initializer."@en ;
+    kdmx:specSection "12.8.3" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.1 PrimitiveType
+code:PrimitiveType a owl:Class ;
+    rdfs:label "PrimitiveType"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:comment "Datatype without accessible internal structure, in line with the primitive types of ISO/IEC 11404. Generic parent of the primitive datatypes below."@en ;
+    kdmx:specSection "12.10.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.10.2 BooleanType
+code:BooleanType a owl:Class ;
+    rdfs:label "BooleanType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Logical truth values."@en ;
+    kdmx:specSection "12.10.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.3 CharType
+code:CharType a owl:Class ;
+    rdfs:label "CharType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Single characters drawn from a character set (see charset)."@en ;
+    kdmx:specSection "12.10.3" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.4 OrdinalType
+code:OrdinalType a owl:Class ;
+    rdfs:label "OrdinalType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Discrete values that have a defined order."@en ;
+    kdmx:specSection "12.10.4" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.5 DateType
+code:DateType a owl:Class ;
+    rdfs:label "DateType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Calendar dates."@en ;
+    kdmx:specSection "12.10.5" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.6 TimeType
+code:TimeType a owl:Class ;
+    rdfs:label "TimeType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Time values."@en ;
+    kdmx:specSection "12.10.6" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.7 IntegerType
+code:IntegerType a owl:Class ;
+    rdfs:label "IntegerType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Whole numbers."@en ;
+    kdmx:specSection "12.10.7" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.8 DecimalType
+code:DecimalType a owl:Class ;
+    rdfs:label "DecimalType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Numbers represented in decimal form."@en ;
+    kdmx:specSection "12.10.8" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.9 ScaledType
+code:ScaledType a owl:Class ;
+    rdfs:label "ScaledType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Numbers represented as integers combined with a scale factor."@en ;
+    kdmx:specSection "12.10.9" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.10 FloatType
+code:FloatType a owl:Class ;
+    rdfs:label "FloatType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Approximate real numbers in floating-point representation."@en ;
+    kdmx:specSection "12.10.10" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.11 VoidType
+code:VoidType a owl:Class ;
+    rdfs:label "VoidType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "The type with no values, for example the result type of a procedure that returns nothing."@en ;
+    kdmx:specSection "12.10.11" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.12 StringType
+code:StringType a owl:Class ;
+    rdfs:label "StringType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Sequences of characters (see charset)."@en ;
+    kdmx:specSection "12.10.12" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.13 BitType
+code:BitType a owl:Class ;
+    rdfs:label "BitType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "A single binary digit."@en ;
+    kdmx:specSection "12.10.13" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.14 BitstringType
+code:BitstringType a owl:Class ;
+    rdfs:label "BitstringType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Sequences of bits."@en ;
+    kdmx:specSection "12.10.14" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.15 OctetType
+code:OctetType a owl:Class ;
+    rdfs:label "OctetType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "A single octet (eight bits)."@en ;
+    kdmx:specSection "12.10.15" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.10.16 OctetstringType
+code:OctetstringType a owl:Class ;
+    rdfs:label "OctetstringType"@en ;
+    rdfs:subClassOf code:PrimitiveType ;
+    rdfs:comment "Sequences of octets."@en ;
+    kdmx:specSection "12.10.16" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.11.1 EnumeratedType
+code:EnumeratedType a owl:Class ;
+    rdfs:label "EnumeratedType"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:value ; owl:allValuesFrom code:Value ] ;
+    rdfs:comment "Datatype defined by an explicit list of named values; owns those values through 'value'."@en ;
+    kdmx:specSection "12.11.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.12.1 CompositeType
+code:CompositeType a owl:Class ;
+    rdfs:label "CompositeType"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:itemUnit ; owl:allValuesFrom code:ItemUnit ] ;
+    rdfs:comment "Datatype aggregating several items (ItemUnit). Generic parent of record and choice types."@en ;
+    kdmx:specSection "12.12.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.12.2 ChoiceType
+code:ChoiceType a owl:Class ;
+    rdfs:label "ChoiceType"@en ;
+    rdfs:subClassOf code:CompositeType ;
+    rdfs:comment "Composite type whose values are one of several alternative items, such as a union or variant record."@en ;
+    kdmx:specSection "12.12.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.12.3 RecordType
+code:RecordType a owl:Class ;
+    rdfs:label "RecordType"@en ;
+    rdfs:subClassOf code:CompositeType ;
+    rdfs:comment "Composite type aggregating several items together, such as a struct, record or COBOL group item."@en ;
+    kdmx:specSection "12.12.3" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.13.1 DerivedType
+code:DerivedType a owl:Class ;
+    rdfs:label "DerivedType"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:itemUnit ; owl:allValuesFrom code:ItemUnit ] ;
+    rdfs:comment "Datatype built from another type, referenced through its ItemUnit. Generic parent of array, pointer, range, bag, set and sequence types."@en ;
+    kdmx:specSection "12.13.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.13.2 ArrayType
+code:ArrayType a owl:Class ;
+    rdfs:label "ArrayType"@en ;
+    rdfs:subClassOf code:DerivedType ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:indexUnit ; owl:allValuesFrom code:IndexUnit ] ;
+    rdfs:comment "Derived type for indexed collections of items of one type; has index units and an optional size."@en ;
+    kdmx:specSection "12.13.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.13.3 PointerType
+code:PointerType a owl:Class ;
+    rdfs:label "PointerType"@en ;
+    rdfs:subClassOf code:DerivedType ;
+    rdfs:comment "Derived type whose values refer to values of the item type (pointers and references)."@en ;
+    kdmx:specSection "12.13.3" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.13.4 RangeType
+code:RangeType a owl:Class ;
+    rdfs:label "RangeType"@en ;
+    rdfs:subClassOf code:DerivedType ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:lower ; owl:allValuesFrom code:Value ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:upper ; owl:allValuesFrom code:Value ] ;
+    rdfs:comment "Derived type restricting a base type to the values between a lower and an upper bound."@en ;
+    kdmx:specSection "12.13.4" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.13.5 BagType
+code:BagType a owl:Class ;
+    rdfs:label "BagType"@en ;
+    rdfs:subClassOf code:DerivedType ;
+    rdfs:comment "Derived type for unordered collections that may contain duplicates; optional size."@en ;
+    kdmx:specSection "12.13.5" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.13.6 SetType
+code:SetType a owl:Class ;
+    rdfs:label "SetType"@en ;
+    rdfs:subClassOf code:DerivedType ;
+    rdfs:comment "Derived type for unordered collections without duplicates; optional size."@en ;
+    kdmx:specSection "12.13.6" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.13.7 SequenceType
+code:SequenceType a owl:Class ;
+    rdfs:label "SequenceType"@en ;
+    rdfs:subClassOf code:DerivedType ;
+    rdfs:comment "Derived type for ordered collections of items; optional size."@en ;
+    kdmx:specSection "12.13.7" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.14.1 Signature
+code:Signature a owl:Class ;
+    rdfs:label "Signature"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:parameterUnit ; owl:allValuesFrom code:ParameterUnit ] ;
+    rdfs:comment "Datatype describing the shape of a callable: its parameters, including return values and exceptions, through parameterUnit. A ControlElement refers to its signature through 'type'."@en ;
+    kdmx:specSection "12.14.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.15.1 DefinedType
+code:DefinedType a owl:Class ;
+    rdfs:label "DefinedType"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:codeElement ; owl:allValuesFrom code:Datatype ] ;
+    rdfs:comment "Datatype introduced by a definition that refers to another datatype through 'type'. Generic parent of type definitions and synonyms."@en ;
+    kdmx:specSection "12.15.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.15.2 TypeUnit
+code:TypeUnit a owl:Class ;
+    rdfs:label "TypeUnit"@en ;
+    rdfs:subClassOf code:DefinedType ;
+    rdfs:comment "Named type definition, in the manner of a typedef."@en ;
+    kdmx:specSection "12.15.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.15.3 SynonymUnit
+code:SynonymUnit a owl:Class ;
+    rdfs:label "SynonymUnit"@en ;
+    rdfs:subClassOf code:DefinedType ;
+    rdfs:comment "Alternative name (alias) for an existing datatype."@en ;
+    skos:altLabel "SynonymType"@en ;
+    kdmx:xsdName "SynonymType" ;
+    kdmx:specSection "12.15.3" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.16.1 ClassUnit
+code:ClassUnit a owl:Class ;
+    rdfs:label "ClassUnit"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:comment "Datatype for a class in the object-oriented sense: owns members, methods and other code elements, may be abstract or final, and has an export (visibility) kind."@en ;
+    kdmx:specSection "12.16.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.16.2 InterfaceUnit
+code:InterfaceUnit a owl:Class ;
+    rdfs:label "InterfaceUnit"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:comment "Datatype for an interface: a named set of operations that implementers must provide. Owns its declarations."@en ;
+    kdmx:specSection "12.16.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.17.1 TemplateElement
+code:TemplateElement a owl:Class ;
+    rdfs:label "TemplateElement"@en ;
+    rdfs:subClassOf code:Datatype ;
+    rdfs:comment "Datatype-level element of the template (generic programming) facility. Generic parent of template units, template parameters and template types."@en ;
+    kdmx:specSection "12.17.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.17.2 TemplateUnit
+code:TemplateUnit a owl:Class ;
+    rdfs:label "TemplateUnit"@en ;
+    rdfs:subClassOf code:TemplateElement ;
+    rdfs:comment "Template definition, such as a C++ template or Java generic class; owns its content and is instantiated through InstanceOf."@en ;
+    kdmx:specSection "12.17.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.17.3 TemplateParameter
+code:TemplateParameter a owl:Class ;
+    rdfs:label "TemplateParameter"@en ;
+    rdfs:subClassOf code:TemplateElement ;
+    rdfs:comment "Formal parameter of a template."@en ;
+    kdmx:specSection "12.17.3" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:reviewNote "Description inferred from the class name and its place in the hierarchy; check section 12.17.3."@en .
+
+# --- 12.17.4 TemplateType
+code:TemplateType a owl:Class ;
+    rdfs:label "TemplateType"@en ;
+    rdfs:subClassOf code:TemplateElement ;
+    rdfs:comment "Template-related datatype."@en ;
+    kdmx:specSection "12.17.4" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:reviewNote "Exact semantics not captured here; consult section 12.17.4."@en .
+
+# --- 12.22.1 PreprocessorDirective
+code:PreprocessorDirective a owl:Class ;
+    rdfs:label "PreprocessorDirective"@en ;
+    rdfs:subClassOf code:AbstractCodeElement ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:codeElement ; owl:allValuesFrom code:AbstractCodeElement ] ;
+    rdfs:comment "Code element recording a preprocessor directive. Generic parent of macro, include and conditional directives; may own the code elements it governs."@en ;
+    kdmx:specSection "12.22.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.22.2 MacroUnit
+code:MacroUnit a owl:Class ;
+    rdfs:label "MacroUnit"@en ;
+    rdfs:subClassOf code:PreprocessorDirective ;
+    rdfs:comment "Macro as a named unit, classified by a MacroKind."@en ;
+    kdmx:specSection "12.22.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.22.4 MacroDirective
+code:MacroDirective a owl:Class ;
+    rdfs:label "MacroDirective"@en ;
+    rdfs:subClassOf code:PreprocessorDirective ;
+    rdfs:comment "Preprocessor directive that manipulates a macro, for example a define."@en ;
+    kdmx:specSection "12.22.4" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:reviewNote "Distinction from MacroUnit inferred; check sections 12.22.2 and 12.22.4."@en .
+
+# --- 12.22.5 IncludeDirective
+code:IncludeDirective a owl:Class ;
+    rdfs:label "IncludeDirective"@en ;
+    rdfs:subClassOf code:PreprocessorDirective ;
+    rdfs:comment "Directive that includes another unit, such as #include or COBOL COPY."@en ;
+    kdmx:specSection "12.22.5" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.22.6 ConditionalDirective
+code:ConditionalDirective a owl:Class ;
+    rdfs:label "ConditionalDirective"@en ;
+    rdfs:subClassOf code:PreprocessorDirective ;
+    rdfs:comment "Directive for conditional compilation, such as #if or #ifdef."@en ;
+    kdmx:specSection "12.22.6" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.24.1 CommentUnit
+code:CommentUnit a owl:Class ;
+    rdfs:label "CommentUnit"@en ;
+    rdfs:subClassOf core:ModelElement ;
+    rdfs:comment "A comment found in the source, with its text. Attached to code elements through 'comment'. It is a model element, not a KDM entity."@en ;
+    kdmx:specSection "12.24.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.25.1 Namespace
+code:Namespace a owl:Class ;
+    rdfs:label "Namespace"@en ;
+    rdfs:subClassOf code:CodeItem ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty code:groupedCode ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:comment "Named scope grouping code items, such as a C++ namespace; refers to the grouped items through groupedCode."@en ;
+    skos:altLabel "NamespaceUnit"@en ;
+    kdmx:xsdName "NamespaceUnit" ;
+    kdmx:specSection "12.25.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.27.1 CodeElement
+code:CodeElement a owl:Class ;
+    rdfs:label "CodeElement"@en ;
+    rdfs:subClassOf code:CodeItem ;
+    rdfs:comment "Generic extension point for language-specific code items."@en ;
+    kdmx:specSection "12.27.1" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.27.2 CodeRelationship
+code:CodeRelationship a owl:Class ;
+    rdfs:label "CodeRelationship"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom core:KDMEntity ] ;
+    rdfs:comment "Generic extension point for language-specific code relationships; the target may be any KDM entity."@en ;
+    kdmx:specSection "12.27.2" ;
+    kdmx:kdmPackage "Code" ;
+    kdmx:specGeneric true .
+
+# --- 12.18.1 InstanceOf
+code:InstanceOf a owl:Class ;
+    rdfs:label "InstanceOf"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:AbstractCodeElement ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:TemplateUnit ] ;
+    rdfs:comment "The source element is an instantiation of the target template."@en ;
+    kdmx:specSection "12.18.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.18.2 ParameterTo
+code:ParameterTo a owl:Class ;
+    rdfs:label "ParameterTo"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:AbstractCodeElement ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:comment "The source element serves as a parameter for the target code item, for example for a template."@en ;
+    kdmx:specSection "12.18.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.19.1 Implements
+code:Implements a owl:Class ;
+    rdfs:label "Implements"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:comment "The source item implements the target item, for example a class implementing an interface."@en ;
+    kdmx:specSection "12.19.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.19.2 ImplementationOf
+code:ImplementationOf a owl:Class ;
+    rdfs:label "ImplementationOf"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:comment "The source item is the implementation of the target declaration, for example a definition realizing a prototype or interface operation."@en ;
+    kdmx:specSection "12.19.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.20.1 HasType
+code:HasType a owl:Class ;
+    rdfs:label "HasType"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:Datatype ] ;
+    rdfs:comment "The source item is typed by the target datatype."@en ;
+    kdmx:specSection "12.20.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.20.2 HasValue
+code:HasValue a owl:Class ;
+    rdfs:label "HasValue"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:AbstractCodeElement ] ;
+    rdfs:comment "The source item has the target element as its value, for example a variable and its initial value."@en ;
+    kdmx:specSection "12.20.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.21.1 Extends
+code:Extends a owl:Class ;
+    rdfs:label "Extends"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:Datatype ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:Datatype ] ;
+    rdfs:comment "The source datatype extends (inherits from) the target datatype."@en ;
+    kdmx:specSection "12.21.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.23.1 Expands
+code:Expands a owl:Class ;
+    rdfs:label "Expands"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:comment "The source directive is expanded in terms of the target directive, for example a macro use and its macro definition."@en ;
+    kdmx:specSection "12.23.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.23.2 GeneratedFrom
+code:GeneratedFrom a owl:Class ;
+    rdfs:label "GeneratedFrom"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:AbstractCodeElement ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:comment "The source code element was generated by the target preprocessor directive, for example through macro expansion."@en ;
+    kdmx:specSection "12.23.2" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.23.3 Includes
+code:Includes a owl:Class ;
+    rdfs:label "Includes"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:AbstractCodeElement ] ;
+    rdfs:comment "The source directive pulls in the target code element, for example an include directive and the shared unit it names."@en ;
+    kdmx:specSection "12.23.3" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.23.4 VariantTo
+code:VariantTo a owl:Class ;
+    rdfs:label "VariantTo"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:comment "The source directive is an alternative variant of the target directive, as arises with conditional compilation."@en ;
+    kdmx:specSection "12.23.4" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.23.5 Redefines
+code:Redefines a owl:Class ;
+    rdfs:label "Redefines"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:PreprocessorDirective ] ;
+    rdfs:comment "The source directive redefines the target directive, for example a macro that is defined anew."@en ;
+    kdmx:specSection "12.23.5" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.26.1 VisibleIn
+code:VisibleIn a owl:Class ;
+    rdfs:label "VisibleIn"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:comment "The source item is visible in the target item (scope, namespace or module)."@en ;
+    kdmx:specSection "12.26.1" ;
+    kdmx:kdmPackage "Code" .
+
+# --- 12.26.2 Imports
+code:Imports a owl:Class ;
+    rdfs:label "Imports"@en ;
+    rdfs:subClassOf code:AbstractCodeRelationship ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:from ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty core:to ; owl:allValuesFrom code:CodeItem ] ;
+    rdfs:comment "The source item imports the target item, making its contents available."@en ;
+    kdmx:specSection "12.26.2" ;
+    kdmx:kdmPackage "Code" .
+
+
+# =============================================================================
+# C. Enumerations (closed)
+# =============================================================================
+
+code:CallableKind a owl:Class ;
+    rdfs:label "CallableKind"@en ;
+    rdfs:comment "Classification of a CallableUnit. Closed enumeration: the named individuals below are the only instances."@en ;
+    kdmx:specSection "12.6.3" ;
+    kdmx:kdmPackage "Code" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        code:CallableKind_regular code:CallableKind_external code:CallableKind_operator code:CallableKind_stored
+        code:CallableKind_unknown
+    ) ] ;
+    kdmx:reviewNote "Value descriptions are interpretive; check section 12.6.3."@en .
+
+code:CallableKind_regular a owl:NamedIndividual ;
+    a code:CallableKind ;
+    rdfs:label "regular"@en ;
+    rdfs:comment "Ordinary callable defined in the analyzed code."@en .
+
+code:CallableKind_external a owl:NamedIndividual ;
+    a code:CallableKind ;
+    rdfs:label "external"@en ;
+    rdfs:comment "Callable declared in the analyzed code but defined outside it."@en .
+
+code:CallableKind_operator a owl:NamedIndividual ;
+    a code:CallableKind ;
+    rdfs:label "operator"@en ;
+    rdfs:comment "Callable standing for an operator."@en .
+
+code:CallableKind_stored a owl:NamedIndividual ;
+    a code:CallableKind ;
+    rdfs:label "stored"@en ;
+    rdfs:comment "Callable stored in and executed by a data store, such as a stored procedure."@en .
+
+code:CallableKind_unknown a owl:NamedIndividual ;
+    a code:CallableKind ;
+    rdfs:label "unknown"@en ;
+    rdfs:comment "Kind could not be determined."@en .
+
+[ a owl:AllDifferent ; owl:distinctMembers (
+        code:CallableKind_regular code:CallableKind_external code:CallableKind_operator code:CallableKind_stored
+        code:CallableKind_unknown
+    ) ] .
+
+code:MethodKind a owl:Class ;
+    rdfs:label "MethodKind"@en ;
+    rdfs:comment "Classification of a MethodUnit. Closed enumeration: the named individuals below are the only instances."@en ;
+    kdmx:specSection "12.6.5" ;
+    kdmx:kdmPackage "Code" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        code:MethodKind_method code:MethodKind_constructor code:MethodKind_destructor code:MethodKind_operator
+        code:MethodKind_unknown
+    ) ] .
+
+code:MethodKind_method a owl:NamedIndividual ;
+    a code:MethodKind ;
+    rdfs:label "method"@en ;
+    rdfs:comment "Ordinary method."@en .
+
+code:MethodKind_constructor a owl:NamedIndividual ;
+    a code:MethodKind ;
+    rdfs:label "constructor"@en ;
+    rdfs:comment "Constructor."@en .
+
+code:MethodKind_destructor a owl:NamedIndividual ;
+    a code:MethodKind ;
+    rdfs:label "destructor"@en ;
+    rdfs:comment "Destructor."@en .
+
+code:MethodKind_operator a owl:NamedIndividual ;
+    a code:MethodKind ;
+    rdfs:label "operator"@en ;
+    rdfs:comment "Operator method, such as an overloaded operator."@en .
+
+code:MethodKind_unknown a owl:NamedIndividual ;
+    a code:MethodKind ;
+    rdfs:label "unknown"@en ;
+    rdfs:comment "Kind could not be determined."@en .
+
+[ a owl:AllDifferent ; owl:distinctMembers (
+        code:MethodKind_method code:MethodKind_constructor code:MethodKind_destructor code:MethodKind_operator
+        code:MethodKind_unknown
+    ) ] .
+
+code:ExportKind a owl:Class ;
+    rdfs:label "ExportKind"@en ;
+    rdfs:comment "Visibility (export) level of a method, member or class. Closed enumeration: the named individuals below are the only instances."@en ;
+    kdmx:specSection "12.6.6" ;
+    kdmx:kdmPackage "Code" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( code:ExportKind_public code:ExportKind_private code:ExportKind_protected code:ExportKind_unknown ) ] .
+
+code:ExportKind_public a owl:NamedIndividual ;
+    a code:ExportKind ;
+    rdfs:label "public"@en ;
+    rdfs:comment "Visible to all clients."@en .
+
+code:ExportKind_private a owl:NamedIndividual ;
+    a code:ExportKind ;
+    rdfs:label "private"@en ;
+    rdfs:comment "Visible only within the declaring unit."@en .
+
+code:ExportKind_protected a owl:NamedIndividual ;
+    a code:ExportKind ;
+    rdfs:label "protected"@en ;
+    rdfs:comment "Visible within the declaring unit and its subtypes."@en .
+
+code:ExportKind_unknown a owl:NamedIndividual ;
+    a code:ExportKind ;
+    rdfs:label "unknown"@en ;
+    rdfs:comment "Visibility could not be determined."@en .
+
+[ a owl:AllDifferent ; owl:distinctMembers ( code:ExportKind_public code:ExportKind_private code:ExportKind_protected code:ExportKind_unknown ) ] .
+
+code:StorableKind a owl:Class ;
+    rdfs:label "StorableKind"@en ;
+    rdfs:comment "Storage classification of a StorableUnit. Closed enumeration: the named individuals below are the only instances."@en ;
+    kdmx:specSection "12.7.3" ;
+    kdmx:kdmPackage "Code" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        code:StorableKind_global code:StorableKind_local code:StorableKind_external code:StorableKind_register
+        code:StorableKind_unknown
+    ) ] ;
+    kdmx:reviewNote "Value descriptions are interpretive; check section 12.7.3."@en .
+
+code:StorableKind_global a owl:NamedIndividual ;
+    a code:StorableKind ;
+    rdfs:label "global"@en ;
+    rdfs:comment "Storage visible program-wide."@en .
+
+code:StorableKind_local a owl:NamedIndividual ;
+    a code:StorableKind ;
+    rdfs:label "local"@en ;
+    rdfs:comment "Storage local to a callable or block."@en .
+
+code:StorableKind_external a owl:NamedIndividual ;
+    a code:StorableKind ;
+    rdfs:label "external"@en ;
+    rdfs:comment "Storage defined outside the analyzed code."@en .
+
+code:StorableKind_register a owl:NamedIndividual ;
+    a code:StorableKind ;
+    rdfs:label "register"@en ;
+    rdfs:comment "Storage held in a register."@en .
+
+code:StorableKind_unknown a owl:NamedIndividual ;
+    a code:StorableKind ;
+    rdfs:label "unknown"@en ;
+    rdfs:comment "Kind could not be determined."@en .
+
+[ a owl:AllDifferent ; owl:distinctMembers (
+        code:StorableKind_global code:StorableKind_local code:StorableKind_external code:StorableKind_register
+        code:StorableKind_unknown
+    ) ] .
+
+code:ParameterKind a owl:Class ;
+    rdfs:label "ParameterKind"@en ;
+    rdfs:comment "How a ParameterUnit is passed or what role it plays in a Signature. Closed enumeration: the named individuals below are the only instances."@en ;
+    kdmx:specSection "12.14.2" ;
+    kdmx:kdmPackage "Code" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        code:ParameterKind_byValue code:ParameterKind_byName code:ParameterKind_byReference code:ParameterKind_variadic
+        code:ParameterKind_return code:ParameterKind_throws code:ParameterKind_exception code:ParameterKind_catchall
+        code:ParameterKind_unknown
+    ) ] ;
+    kdmx:reviewNote "Descriptions of throws, exception and catchall are interpretive; check section 12.14.2."@en .
+
+code:ParameterKind_byValue a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "byValue"@en ;
+    rdfs:comment "Argument passed by value."@en .
+
+code:ParameterKind_byName a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "byName"@en ;
+    rdfs:comment "Argument passed by name (call-by-name evaluation)."@en .
+
+code:ParameterKind_byReference a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "byReference"@en ;
+    rdfs:comment "Argument passed by reference."@en .
+
+code:ParameterKind_variadic a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "variadic"@en ;
+    rdfs:comment "Parameter accepting a variable number of arguments."@en .
+
+code:ParameterKind_return a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "return"@en ;
+    rdfs:comment "Entry describing a value returned by the callable."@en .
+
+code:ParameterKind_throws a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "throws"@en ;
+    rdfs:comment "Entry describing an exception the callable may throw."@en .
+
+code:ParameterKind_exception a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "exception"@en ;
+    rdfs:comment "Exception-related entry."@en .
+
+code:ParameterKind_catchall a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "catchall"@en ;
+    rdfs:comment "Catch-all exception entry."@en .
+
+code:ParameterKind_unknown a owl:NamedIndividual ;
+    a code:ParameterKind ;
+    rdfs:label "unknown"@en ;
+    rdfs:comment "Kind could not be determined."@en .
+
+[ a owl:AllDifferent ; owl:distinctMembers (
+        code:ParameterKind_byValue code:ParameterKind_byName code:ParameterKind_byReference code:ParameterKind_variadic
+        code:ParameterKind_return code:ParameterKind_throws code:ParameterKind_exception code:ParameterKind_catchall
+        code:ParameterKind_unknown
+    ) ] .
+
+code:MacroKind a owl:Class ;
+    rdfs:label "MacroKind"@en ;
+    rdfs:comment "Classification of a MacroUnit. Closed enumeration: the named individuals below are the only instances."@en ;
+    kdmx:specSection "12.22.3" ;
+    kdmx:kdmPackage "Code" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        code:MacroKind_regular code:MacroKind_option code:MacroKind_undefined code:MacroKind_external
+        code:MacroKind_unknown
+    ) ] ;
+    kdmx:reviewNote "Value descriptions are interpretive; check section 12.22.3."@en .
+
+code:MacroKind_regular a owl:NamedIndividual ;
+    a code:MacroKind ;
+    rdfs:label "regular"@en ;
+    rdfs:comment "Ordinary macro defined in the code."@en .
+
+code:MacroKind_option a owl:NamedIndividual ;
+    a code:MacroKind ;
+    rdfs:label "option"@en ;
+    rdfs:comment "Macro set through a compiler or build option."@en .
+
+code:MacroKind_undefined a owl:NamedIndividual ;
+    a code:MacroKind ;
+    rdfs:label "undefined"@en ;
+    rdfs:comment "Macro that has been undefined."@en .
+
+code:MacroKind_external a owl:NamedIndividual ;
+    a code:MacroKind ;
+    rdfs:label "external"@en ;
+    rdfs:comment "Macro defined outside the analyzed code."@en .
+
+code:MacroKind_unknown a owl:NamedIndividual ;
+    a code:MacroKind ;
+    rdfs:label "unknown"@en ;
+    rdfs:comment "Kind could not be determined."@en .
+
+[ a owl:AllDifferent ; owl:distinctMembers (
+        code:MacroKind_regular code:MacroKind_option code:MacroKind_undefined code:MacroKind_external
+        code:MacroKind_unknown
+    ) ] .
+
+
+# =============================================================================
+# D. Object properties (owned association ends and enumeration-valued attributes)
+# =============================================================================
+
+code:codeElement a owl:ObjectProperty ;
+    rdfs:label "codeElement"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf (
+            code:CodeModel code:Module code:ControlElement code:ClassUnit
+            code:InterfaceUnit code:TemplateUnit code:DataElement code:DefinedType
+            code:PreprocessorDirective
+        ) ] ;
+    rdfs:range code:AbstractCodeElement ;
+    rdfs:comment "Containment: the code element owns the target element. DataElement and DefinedType restrict the targets to datatypes."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:codeRelation a owl:ObjectProperty ;
+    rdfs:label "codeRelation"@en ;
+    rdfs:domain code:AbstractCodeElement ;
+    rdfs:range code:AbstractCodeRelationship ;
+    rdfs:comment "Containment: the code element owns the target outgoing relationship. In KDM instances a relationship is normally owned by the element at its 'from' end."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:comment a owl:ObjectProperty ;
+    rdfs:label "comment"@en ;
+    rdfs:domain code:AbstractCodeElement ;
+    rdfs:range code:CommentUnit ;
+    rdfs:comment "Comments attached to the code element (contributed by section 12.24.2)."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:entryFlow a owl:ObjectProperty ;
+    rdfs:label "entryFlow"@en ;
+    rdfs:domain code:AbstractCodeElement ;
+    rdfs:range action:EntryFlow ;
+    rdfs:comment "Entry flow of the code element; contributed to AbstractCodeElement by the Action package (section 13.3.4)."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:type a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "type"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( code:ControlElement code:DataElement code:DefinedType ) ] ;
+    rdfs:range code:Datatype ;
+    rdfs:comment "The datatype of the element: the signature of a control element, the declared type of a data element, or the type a definition refers to. Unrelated to rdf:type."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:groupedCode a owl:ObjectProperty ;
+    rdfs:label "groupedCode"@en ;
+    rdfs:domain code:Namespace ;
+    rdfs:range code:CodeItem ;
+    rdfs:comment "Code items grouped by the namespace."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:itemUnit a owl:ObjectProperty ;
+    rdfs:label "itemUnit"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( code:CompositeType code:DerivedType ) ] ;
+    rdfs:range code:ItemUnit ;
+    rdfs:comment "Items that make up a composite type, or the item a derived type is based on."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:indexUnit a owl:ObjectProperty ;
+    rdfs:label "indexUnit"@en ;
+    rdfs:domain code:ArrayType ;
+    rdfs:range code:IndexUnit ;
+    rdfs:comment "Index units of an array type."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:lower a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "lower"@en ;
+    rdfs:domain code:RangeType ;
+    rdfs:range code:Value ;
+    rdfs:comment "Lower bound of a range type."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:upper a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "upper"@en ;
+    rdfs:domain code:RangeType ;
+    rdfs:range code:Value ;
+    rdfs:comment "Upper bound of a range type."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:parameterUnit a owl:ObjectProperty ;
+    rdfs:label "parameterUnit"@en ;
+    rdfs:domain code:Signature ;
+    rdfs:range code:ParameterUnit ;
+    rdfs:comment "Parameters of a signature. Order is given by ParameterUnit position (pos), since OWL properties are unordered."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:value a owl:ObjectProperty ;
+    rdfs:label "value"@en ;
+    rdfs:domain code:EnumeratedType ;
+    rdfs:range code:Value ;
+    rdfs:comment "Values (literals) of an enumerated type."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:valueElement a owl:ObjectProperty ;
+    rdfs:label "valueElement"@en ;
+    rdfs:domain code:ValueList ;
+    rdfs:range code:ValueElement ;
+    rdfs:comment "Elements of a value list; order is not captured."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:callableKind a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "callableKind"@en ;
+    rdfs:domain code:CallableUnit ;
+    rdfs:range code:CallableKind ;
+    rdfs:comment "Kind of a callable unit."@en ;
+    kdmx:kdmName "kind" ;
+    kdmx:kdmPackage "Code" .
+
+code:methodKind a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "methodKind"@en ;
+    rdfs:domain code:MethodUnit ;
+    rdfs:range code:MethodKind ;
+    rdfs:comment "Kind of a method unit."@en ;
+    kdmx:kdmName "kind" ;
+    kdmx:kdmPackage "Code" .
+
+code:storableKind a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "storableKind"@en ;
+    rdfs:domain code:StorableUnit ;
+    rdfs:range code:StorableKind ;
+    rdfs:comment "Storage kind of a storable unit."@en ;
+    kdmx:kdmName "kind" ;
+    kdmx:kdmPackage "Code" .
+
+code:parameterKind a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "parameterKind"@en ;
+    rdfs:domain code:ParameterUnit ;
+    rdfs:range code:ParameterKind ;
+    rdfs:comment "Kind of a parameter unit."@en ;
+    kdmx:kdmName "kind" ;
+    kdmx:kdmPackage "Code" .
+
+code:macroKind a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "macroKind"@en ;
+    rdfs:domain code:MacroUnit ;
+    rdfs:range code:MacroKind ;
+    rdfs:comment "Kind of a macro unit."@en ;
+    kdmx:kdmName "kind" ;
+    kdmx:kdmPackage "Code" .
+
+code:export a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "export"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( code:MethodUnit code:MemberUnit ) ] ;
+    rdfs:range code:ExportKind ;
+    rdfs:comment "Visibility of a method or member."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:exportKind a owl:ObjectProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "exportKind"@en ;
+    rdfs:domain code:ClassUnit ;
+    rdfs:range code:ExportKind ;
+    rdfs:comment "Visibility of a class. The normative XSD names this attribute exportKind, unlike export on methods and members."@en ;
+    kdmx:kdmPackage "Code" .
+
+
+# =============================================================================
+# E. Datatype properties (attributes)
+# =============================================================================
+
+code:text a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "text"@en ;
+    rdfs:domain code:CommentUnit ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Text of the comment."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:ext a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "ext"@en ;
+    rdfs:domain code:DataElement ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Optional extension text attached to a data element."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:size a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "size"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf (
+            code:DataElement code:ArrayType code:SequenceType code:BagType
+            code:SetType
+        ) ] ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Size of a data element, or the number of items of a collection type."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:pos a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "pos"@en ;
+    rdfs:domain code:ParameterUnit ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Position of the parameter within its signature."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:charset a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "charset"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( code:CharType code:StringType ) ] ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Name of the character set."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:isStatic a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "isStatic"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( code:CallableUnit code:MethodUnit code:StorableUnit code:MemberUnit ) ] ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "True if the element has static storage or scope."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:isFinal a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "isFinal"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( code:MethodUnit code:ClassUnit code:MemberUnit code:ParameterUnit ) ] ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "True if the element cannot be overridden, extended or reassigned."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:isAbstract a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "isAbstract"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( code:MethodUnit code:ClassUnit ) ] ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "True if the method or class is abstract."@en ;
+    kdmx:kdmPackage "Code" .
+
+code:isVirtual a owl:DatatypeProperty ;
+    a owl:FunctionalProperty ;
+    rdfs:label "isVirtual"@en ;
+    rdfs:domain code:MethodUnit ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "True if the method is virtual."@en ;
+    kdmx:kdmPackage "Code" .
+
+
+# =============================================================================
+# F. Sibling disjointness (optional; single-classification of KDM instances)
+# =============================================================================
+
+core:KDMEntity owl:disjointWith core:KDMRelationship .
+
+code:CommentUnit owl:disjointWith core:KDMEntity ;
+    owl:disjointWith core:KDMRelationship .
+
+# Direct subclasses of CodeItem
+[ a owl:AllDisjointClasses ; owl:members (
+        code:ComputationalObject code:Datatype code:Module code:Namespace
+        code:CodeElement
+    ) ] .
+
+# Direct subclasses of AbstractCodeElement
+[ a owl:AllDisjointClasses ; owl:members ( code:CodeItem code:PreprocessorDirective ) ] .
+
+# Modules
+[ a owl:AllDisjointClasses ; owl:members ( code:CompilationUnit code:LanguageUnit code:CodeAssembly code:Package ) ] .
+
+# Computational objects
+[ a owl:AllDisjointClasses ; owl:members ( code:ControlElement code:DataElement ) ] .
+
+# Control elements
+[ a owl:AllDisjointClasses ; owl:members ( code:CallableUnit code:MethodUnit ) ] .
+
+# Data elements
+[ a owl:AllDisjointClasses ; owl:members (
+        code:StorableUnit code:ItemUnit code:IndexUnit code:MemberUnit
+        code:ParameterUnit code:ValueElement
+    ) ] .
+
+# Value elements
+[ a owl:AllDisjointClasses ; owl:members ( code:Value code:ValueList ) ] .
+
+# Direct subclasses of Datatype
+[ a owl:AllDisjointClasses ; owl:members (
+        code:PrimitiveType code:EnumeratedType code:CompositeType code:DerivedType
+        code:Signature code:DefinedType code:ClassUnit code:InterfaceUnit
+        code:TemplateElement
+    ) ] .
+
+# Primitive types
+[ a owl:AllDisjointClasses ; owl:members (
+        code:BooleanType code:CharType code:OrdinalType code:DateType
+        code:TimeType code:IntegerType code:DecimalType code:ScaledType
+        code:FloatType code:VoidType code:StringType code:BitType
+        code:BitstringType code:OctetType code:OctetstringType
+    ) ] .
+
+# Composite types
+[ a owl:AllDisjointClasses ; owl:members ( code:ChoiceType code:RecordType ) ] .
+
+# Derived types
+[ a owl:AllDisjointClasses ; owl:members (
+        code:ArrayType code:PointerType code:RangeType code:BagType
+        code:SetType code:SequenceType
+    ) ] .
+
+# Defined types
+[ a owl:AllDisjointClasses ; owl:members ( code:TypeUnit code:SynonymUnit ) ] .
+
+# Template elements
+[ a owl:AllDisjointClasses ; owl:members ( code:TemplateUnit code:TemplateParameter code:TemplateType ) ] .
+
+# Preprocessor directives
+[ a owl:AllDisjointClasses ; owl:members ( code:MacroUnit code:MacroDirective code:IncludeDirective code:ConditionalDirective ) ] .
+
+# Code relationships
+[ a owl:AllDisjointClasses ; owl:members (
+        code:CodeRelationship code:InstanceOf code:ParameterTo code:Implements
+        code:ImplementationOf code:HasType code:HasValue code:Extends
+        code:Expands code:GeneratedFrom code:Includes code:VariantTo
+        code:Redefines code:VisibleIn code:Imports
+    ) ] .
+

@@ -1,0 +1,4 @@
+# Python 3.10 or newer. Both mcp 1.x and 2.x are supported by kdm_graph_mcp.py.
+mcp>=1.2
+neo4j>=5.0
+rdflib>=6

@@ -1,0 +1,38 @@
+@prefix : <https://www.worldofkitties.com/> .
+@prefix owl: <https://www.w3.org/2002/07/owl#> .
+@prefix rdf: <https://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <https://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <https://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <https://www.w3.org/2001/XMLSchema#> .
+
+:Animal a owl:Class ;
+        rdfs:subClassOf owl:Thing ;
+.
+
+:Kitty a owl:Class ;
+       rdfs:subClassOf :Animal ;
+.
+
+:KittyMom a owl:Class ;
+          rdfs:subClassOf :Kitty ;
+.
+
+:kitty1 rdf:type :KittyMom .
+:kitty2 rdf:type :Kitty .
+
+:isParent a owl:ObjectProperty ;
+          rdfs:domain :Kitty ;
+          rdfs:range :Kitty ;
+.
+
+:hasMom a owl:ObjectProperty ;
+        rdfs:domain :Kitty ;
+        rdfs:range :KittyMom ;
+.
+
+:kitty1 :isParent :kitty2 .
+:kitty2 :hasMom :kitty1 .
+
+
+
+

@@ -1,0 +1,37 @@
+@prefix : <https://www.worldofkitties.com/> .
+@prefix owl: <https://www.w3.org/2002/07/owl#> .
+@prefix rdf: <https://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <https://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <https://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <https://www.w3.org/2001/XMLSchema#> .
+
+#### THEME CAT WORLD
+
+### RDF: type           
+### ---
+###      Property, List, Statement 
+
+### RDFS: subClassOf, subPropertyOf, comment, label, domain, range           
+### ---
+###       Class, Resource, Literal, seeAlso
+
+### OWL: Class, ObjectProperty, DataProperty, disjointWith, sameAs
+###      equivalentClass, equivalentProperty, differentFrom, unionOf/intersetionOf
+### ---
+###      Thing, 
+###      AnnotationProperty, (A)SymmetricProperty, TransitiveProperty,
+###      (I)Reflexive, FunctionalProperty, topObjectProperty...
+
+### XSD: string, integer, decimal, date, dateTime...
+
+:AbstractClass a owl:Class;
+
+:Class a owl:Class;
+       
+:Function a owl:Class;
+          owl:label "Function"^^xsd:string;
+.
+:Method a owl:Class;
+        owl:subClassOf Function;
+        owl:label "Method"^^xsd:string;
+.

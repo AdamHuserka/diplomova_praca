@@ -1,0 +1,81 @@
+{
+  "issues": [],
+  "unmapped": {
+    "modifier 'static' on ClassUnit": 1,
+    "visibility on InterfaceUnit": 3,
+    "visibility on EnumeratedType": 1,
+    "annotations (no ontology property)": 11,
+    "relation 'uses' (no matching relationship class)": 8,
+    "call edges (no Action-package vocabulary supplied)": 16
+  },
+  "rejected": [
+    {
+      "kind": "style",
+      "item": "observer",
+      "confidence": 0.86,
+      "reason": "no architectural style with that name in the vocabulary"
+    },
+    {
+      "kind": "style",
+      "item": "client-server",
+      "confidence": 0.38,
+      "reason": "confidence below threshold 0.6"
+    },
+    {
+      "kind": "role",
+      "item": "knowledge source -> cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "confidence": 0.55,
+      "reason": "confidence below threshold 0.6"
+    },
+    {
+      "kind": "role",
+      "item": "client -> cls:io.harborwatch.sources.AisDecoder",
+      "confidence": 0.71,
+      "reason": "role belongs to style 'Client-Server', which the repository was not accepted as implementing"
+    },
+    {
+      "kind": "role",
+      "item": "observer -> cls:io.harborwatch.app.AlertConsoleListener",
+      "confidence": 0.84,
+      "reason": "no architectural role named 'observer' in the vocabulary"
+    },
+    {
+      "kind": "role",
+      "item": "entity -> cls:io.harborwatch.model.Track",
+      "confidence": 0.8,
+      "reason": "no architectural role named 'entity' in the vocabulary"
+    },
+    {
+      "kind": "connector",
+      "item": "int-006",
+      "confidence": 0.77,
+      "reason": "endpoint system:ais-feed is not a code element"
+    },
+    {
+      "kind": "connector",
+      "item": "int-007",
+      "confidence": 0.52,
+      "reason": "confidence below threshold 0.6"
+    }
+  ],
+  "accepted": {
+    "style": [
+      "Blackboard"
+    ],
+    "role": [
+      "TrackBoard : Blackboard",
+      "ControlShell : Controller",
+      "KnowledgeSource : Knowledge source",
+      "AisDecoder : Knowledge source",
+      "RadarCorrelator : Knowledge source",
+      "AnomalyDetector : Knowledge source"
+    ],
+    "connector": [
+      "int-001",
+      "int-002",
+      "int-003",
+      "int-004",
+      "int-005"
+    ]
+  }
+}

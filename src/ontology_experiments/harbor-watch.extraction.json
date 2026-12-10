@@ -1,0 +1,2300 @@
+{
+  "schema_version": "2.3",
+  "extractor": {"name": "repolens", "version": "3.4.1", "extracted_at": "2026-12-07T21:14:05Z", "duration_ms": 8423},
+  "repository": {
+    "name": "harbor-watch",
+    "description": "Maritime situational-awareness engine that fuses AIS and radar data into vessel tracks and raises alerts on suspicious behaviour.",
+    "url": "https://git.example.com/maritime/harbor-watch.git",
+    "vcs": {"type": "git", "branch": "main", "commit": "9f3c2a1d7be84c05a6f1e2d3b4c5a69788f0e1d2"},
+    "build_system": "maven",
+    "license": "Apache-2.0",
+    "languages": [
+      {"name": "Java", "type": "programming", "files": 16, "lines": 523},
+      {"name": "XML", "type": "markup", "files": 3, "lines": 188},
+      {"name": "Markdown", "type": "prose", "files": 2, "lines": 96}
+    ]
+  },
+  "libraries": [{"id": "lib:jdk", "name": "OpenJDK 17", "kind": "platform", "version": "17.0.9", "scope": "runtime"}],
+  "symbols": [
+    {
+      "id": "mod:harbor-watch-engine",
+      "kind": "module",
+      "name": "harbor-watch-engine",
+      "artifact": "io.harborwatch:harbor-watch-engine:1.4.0",
+      "path": "harbor-watch-engine/pom.xml",
+      "build_system": "maven"
+    },
+    {
+      "id": "mod:harbor-watch-app",
+      "kind": "module",
+      "name": "harbor-watch-app",
+      "artifact": "io.harborwatch:harbor-watch-app:1.4.0",
+      "path": "harbor-watch-app/pom.xml",
+      "build_system": "maven"
+    },
+    {
+      "id": "pkg:io.harborwatch.model",
+      "kind": "package",
+      "name": "io.harborwatch.model",
+      "qualified_name": "io.harborwatch.model",
+      "parent": "mod:harbor-watch-engine",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/model"
+    },
+    {
+      "id": "pkg:io.harborwatch.board",
+      "kind": "package",
+      "name": "io.harborwatch.board",
+      "qualified_name": "io.harborwatch.board",
+      "parent": "mod:harbor-watch-engine",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/board"
+    },
+    {
+      "id": "pkg:io.harborwatch.sources",
+      "kind": "package",
+      "name": "io.harborwatch.sources",
+      "qualified_name": "io.harborwatch.sources",
+      "parent": "mod:harbor-watch-engine",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources"
+    },
+    {
+      "id": "pkg:io.harborwatch.control",
+      "kind": "package",
+      "name": "io.harborwatch.control",
+      "qualified_name": "io.harborwatch.control",
+      "parent": "mod:harbor-watch-engine",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/control"
+    },
+    {
+      "id": "pkg:io.harborwatch.app",
+      "kind": "package",
+      "name": "io.harborwatch.app",
+      "qualified_name": "io.harborwatch.app",
+      "parent": "mod:harbor-watch-app",
+      "path": "harbor-watch-app/src/main/java/io/harborwatch/app"
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java",
+      "kind": "file",
+      "name": "Position.java",
+      "parent": "pkg:io.harborwatch.model",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.model.Position",
+      "kind": "class",
+      "name": "Position",
+      "qualified_name": "io.harborwatch.model.Position",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java",
+      "visibility": "public",
+      "modifiers": ["final"],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java",
+        "start_line": 4,
+        "end_line": 30
+      },
+      "comments": [{"kind": "javadoc", "text": "Immutable WGS-84 coordinate in decimal degrees.", "line": 3}]
+    },
+    {
+      "id": "fld:io.harborwatch.model.Position.latitude",
+      "kind": "field",
+      "name": "latitude",
+      "qualified_name": "io.harborwatch.model.Position.latitude",
+      "parent": "cls:io.harborwatch.model.Position",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "primitive", "name": "double"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java", "start_line": 6, "end_line": 6}
+    },
+    {
+      "id": "fld:io.harborwatch.model.Position.longitude",
+      "kind": "field",
+      "name": "longitude",
+      "qualified_name": "io.harborwatch.model.Position.longitude",
+      "parent": "cls:io.harborwatch.model.Position",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "primitive", "name": "double"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java", "start_line": 8, "end_line": 8}
+    },
+    {
+      "id": "ctor:io.harborwatch.model.Position.Position(double,double)",
+      "kind": "constructor",
+      "name": "Position",
+      "qualified_name": "io.harborwatch.model.Position.Position",
+      "parent": "cls:io.harborwatch.model.Position",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [
+        {"name": "latitude", "type": {"kind": "primitive", "name": "double"}},
+        {"name": "longitude", "type": {"kind": "primitive", "name": "double"}}
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java",
+        "start_line": 10,
+        "end_line": 13
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.model.Position.of(double,double)",
+      "kind": "method",
+      "name": "of",
+      "qualified_name": "io.harborwatch.model.Position.of",
+      "parent": "cls:io.harborwatch.model.Position",
+      "visibility": "public",
+      "modifiers": ["static"],
+      "parameters": [
+        {"name": "latitude", "type": {"kind": "primitive", "name": "double"}},
+        {"name": "longitude", "type": {"kind": "primitive", "name": "double"}}
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java",
+        "start_line": 16,
+        "end_line": 18
+      },
+      "returns": {"kind": "ref", "name": "Position", "ref": "cls:io.harborwatch.model.Position"},
+      "comments": [{"kind": "javadoc", "text": "Convenience factory.", "line": 15}]
+    },
+    {
+      "id": "mth:io.harborwatch.model.Position.distanceTo(Position)",
+      "kind": "method",
+      "name": "distanceTo",
+      "qualified_name": "io.harborwatch.model.Position.distanceTo",
+      "parent": "cls:io.harborwatch.model.Position",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "other", "type": {"kind": "ref", "name": "Position", "ref": "cls:io.harborwatch.model.Position"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Position.java",
+        "start_line": 21,
+        "end_line": 28
+      },
+      "returns": {"kind": "primitive", "name": "double"},
+      "comments": [{"kind": "javadoc", "text": "Great-circle distance to another position, in nautical miles.", "line": 20}]
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java",
+      "kind": "file",
+      "name": "Track.java",
+      "parent": "pkg:io.harborwatch.model",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.model.Track",
+      "kind": "class",
+      "name": "Track",
+      "qualified_name": "io.harborwatch.model.Track",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 6, "end_line": 42},
+      "comments": [{"kind": "javadoc", "text": "A fused estimate of one vessel's identity, location and speed.", "line": 5}]
+    },
+    {
+      "id": "fld:io.harborwatch.model.Track.id",
+      "kind": "field",
+      "name": "id",
+      "qualified_name": "io.harborwatch.model.Track.id",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 8, "end_line": 8}
+    },
+    {
+      "id": "fld:io.harborwatch.model.Track.position",
+      "kind": "field",
+      "name": "position",
+      "qualified_name": "io.harborwatch.model.Track.position",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "private",
+      "modifiers": [],
+      "type": {"kind": "ref", "name": "Position", "ref": "cls:io.harborwatch.model.Position"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 10, "end_line": 10}
+    },
+    {
+      "id": "fld:io.harborwatch.model.Track.speedKnots",
+      "kind": "field",
+      "name": "speedKnots",
+      "qualified_name": "io.harborwatch.model.Track.speedKnots",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "private",
+      "modifiers": [],
+      "type": {"kind": "primitive", "name": "double"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 12, "end_line": 12}
+    },
+    {
+      "id": "fld:io.harborwatch.model.Track.lastSeen",
+      "kind": "field",
+      "name": "lastSeen",
+      "qualified_name": "io.harborwatch.model.Track.lastSeen",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "private",
+      "modifiers": [],
+      "type": {"kind": "ref", "name": "Instant", "ref": "ext:java.time.Instant"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 14, "end_line": 14}
+    },
+    {
+      "id": "ctor:io.harborwatch.model.Track.Track(String,Position,double,Instant)",
+      "kind": "constructor",
+      "name": "Track",
+      "qualified_name": "io.harborwatch.model.Track.Track",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [
+        {"name": "id", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}},
+        {"name": "position", "type": {"kind": "ref", "name": "Position", "ref": "cls:io.harborwatch.model.Position"}},
+        {"name": "speedKnots", "type": {"kind": "primitive", "name": "double"}},
+        {"name": "lastSeen", "type": {"kind": "ref", "name": "Instant", "ref": "ext:java.time.Instant"}}
+      ],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 16, "end_line": 21}
+    },
+    {
+      "id": "mth:io.harborwatch.model.Track.getId()",
+      "kind": "method",
+      "name": "getId",
+      "qualified_name": "io.harborwatch.model.Track.getId",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 23, "end_line": 25},
+      "returns": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}
+    },
+    {
+      "id": "mth:io.harborwatch.model.Track.getPosition()",
+      "kind": "method",
+      "name": "getPosition",
+      "qualified_name": "io.harborwatch.model.Track.getPosition",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 27, "end_line": 29},
+      "returns": {"kind": "ref", "name": "Position", "ref": "cls:io.harborwatch.model.Position"}
+    },
+    {
+      "id": "mth:io.harborwatch.model.Track.getSpeedKnots()",
+      "kind": "method",
+      "name": "getSpeedKnots",
+      "qualified_name": "io.harborwatch.model.Track.getSpeedKnots",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 31, "end_line": 33},
+      "returns": {"kind": "primitive", "name": "double"}
+    },
+    {
+      "id": "mth:io.harborwatch.model.Track.update(Position,double)",
+      "kind": "method",
+      "name": "update",
+      "qualified_name": "io.harborwatch.model.Track.update",
+      "parent": "cls:io.harborwatch.model.Track",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [
+        {"name": "position", "type": {"kind": "ref", "name": "Position", "ref": "cls:io.harborwatch.model.Position"}},
+        {"name": "speedKnots", "type": {"kind": "primitive", "name": "double"}}
+      ],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java", "start_line": 36, "end_line": 40},
+      "returns": {"kind": "primitive", "name": "void"},
+      "comments": [{"kind": "javadoc", "text": "Replaces the current estimate with a newer observation.", "line": 35}]
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Severity.java",
+      "kind": "file",
+      "name": "Severity.java",
+      "parent": "pkg:io.harborwatch.model",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Severity.java",
+      "language": "Java"
+    },
+    {
+      "id": "enum:io.harborwatch.model.Severity",
+      "kind": "enum",
+      "name": "Severity",
+      "qualified_name": "io.harborwatch.model.Severity",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Severity.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Severity.java", "start_line": 4, "end_line": 9},
+      "comments": [{"kind": "javadoc", "text": "How urgently an alert needs operator attention.", "line": 3}],
+      "constants": [{"name": "INFO", "ordinal": 0}, {"name": "WARNING", "ordinal": 1}, {"name": "CRITICAL", "ordinal": 2}]
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java",
+      "kind": "file",
+      "name": "Alert.java",
+      "parent": "pkg:io.harborwatch.model",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.model.Alert",
+      "kind": "class",
+      "name": "Alert",
+      "qualified_name": "io.harborwatch.model.Alert",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java", "start_line": 4, "end_line": 26},
+      "comments": [{"kind": "javadoc", "text": "A message raised about a specific track.", "line": 3}]
+    },
+    {
+      "id": "fld:io.harborwatch.model.Alert.trackId",
+      "kind": "field",
+      "name": "trackId",
+      "qualified_name": "io.harborwatch.model.Alert.trackId",
+      "parent": "cls:io.harborwatch.model.Alert",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java", "start_line": 6, "end_line": 6}
+    },
+    {
+      "id": "fld:io.harborwatch.model.Alert.severity",
+      "kind": "field",
+      "name": "severity",
+      "qualified_name": "io.harborwatch.model.Alert.severity",
+      "parent": "cls:io.harborwatch.model.Alert",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "Severity", "ref": "enum:io.harborwatch.model.Severity"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java", "start_line": 8, "end_line": 8}
+    },
+    {
+      "id": "fld:io.harborwatch.model.Alert.message",
+      "kind": "field",
+      "name": "message",
+      "qualified_name": "io.harborwatch.model.Alert.message",
+      "parent": "cls:io.harborwatch.model.Alert",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java", "start_line": 10, "end_line": 10}
+    },
+    {
+      "id": "ctor:io.harborwatch.model.Alert.Alert(String,Severity,String)",
+      "kind": "constructor",
+      "name": "Alert",
+      "qualified_name": "io.harborwatch.model.Alert.Alert",
+      "parent": "cls:io.harborwatch.model.Alert",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [
+        {"name": "trackId", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}},
+        {"name": "severity", "type": {"kind": "ref", "name": "Severity", "ref": "enum:io.harborwatch.model.Severity"}},
+        {"name": "message", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}
+      ],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java", "start_line": 12, "end_line": 16}
+    },
+    {
+      "id": "mth:io.harborwatch.model.Alert.getSeverity()",
+      "kind": "method",
+      "name": "getSeverity",
+      "qualified_name": "io.harborwatch.model.Alert.getSeverity",
+      "parent": "cls:io.harborwatch.model.Alert",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java", "start_line": 18, "end_line": 20},
+      "returns": {"kind": "ref", "name": "Severity", "ref": "enum:io.harborwatch.model.Severity"}
+    },
+    {
+      "id": "mth:io.harborwatch.model.Alert.getMessage()",
+      "kind": "method",
+      "name": "getMessage",
+      "qualified_name": "io.harborwatch.model.Alert.getMessage",
+      "parent": "cls:io.harborwatch.model.Alert",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {"path": "harbor-watch-engine/src/main/java/io/harborwatch/model/Alert.java", "start_line": 22, "end_line": 24},
+      "returns": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+      "kind": "file",
+      "name": "Blackboard.java",
+      "parent": "pkg:io.harborwatch.board",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+      "language": "Java"
+    },
+    {
+      "id": "ifc:io.harborwatch.board.Blackboard",
+      "kind": "interface",
+      "name": "Blackboard",
+      "qualified_name": "io.harborwatch.board.Blackboard",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+        "start_line": 7,
+        "end_line": 15
+      },
+      "comments": [
+        {
+          "kind": "javadoc",
+          "text": "Shared, observable store that analysis components read from and write to.",
+          "line": 6
+        }
+      ],
+      "type_parameters": [{"id": "tvar:io.harborwatch.board.Blackboard.T", "name": "T", "bounds": []}]
+    },
+    {
+      "id": "mth:io.harborwatch.board.Blackboard.post(T)",
+      "kind": "method",
+      "name": "post",
+      "qualified_name": "io.harborwatch.board.Blackboard.post",
+      "parent": "ifc:io.harborwatch.board.Blackboard",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "parameters": [
+        {
+          "name": "entry",
+          "type": {"kind": "type_variable", "name": "T", "ref": "tvar:io.harborwatch.board.Blackboard.T"}
+        }
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+        "start_line": 9,
+        "end_line": 9
+      },
+      "returns": {"kind": "primitive", "name": "void"}
+    },
+    {
+      "id": "mth:io.harborwatch.board.Blackboard.read(Predicate)",
+      "kind": "method",
+      "name": "read",
+      "qualified_name": "io.harborwatch.board.Blackboard.read",
+      "parent": "ifc:io.harborwatch.board.Blackboard",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "parameters": [
+        {
+          "name": "filter",
+          "type": {
+            "kind": "ref",
+            "name": "Predicate",
+            "ref": "ext:java.util.function.Predicate",
+            "args": [{"kind": "type_variable", "name": "T", "ref": "tvar:io.harborwatch.board.Blackboard.T"}]
+          }
+        }
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+        "start_line": 11,
+        "end_line": 11
+      },
+      "returns": {
+        "kind": "ref",
+        "name": "List",
+        "ref": "ext:java.util.List",
+        "args": [{"kind": "type_variable", "name": "T", "ref": "tvar:io.harborwatch.board.Blackboard.T"}]
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.board.Blackboard.size()",
+      "kind": "method",
+      "name": "size",
+      "qualified_name": "io.harborwatch.board.Blackboard.size",
+      "parent": "ifc:io.harborwatch.board.Blackboard",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+        "start_line": 13,
+        "end_line": 13
+      },
+      "returns": {"kind": "primitive", "name": "int"}
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/BoardListener.java",
+      "kind": "file",
+      "name": "BoardListener.java",
+      "parent": "pkg:io.harborwatch.board",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/BoardListener.java",
+      "language": "Java"
+    },
+    {
+      "id": "ifc:io.harborwatch.board.BoardListener",
+      "kind": "interface",
+      "name": "BoardListener",
+      "qualified_name": "io.harborwatch.board.BoardListener",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/BoardListener.java",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/BoardListener.java",
+        "start_line": 4,
+        "end_line": 8
+      },
+      "comments": [{"kind": "javadoc", "text": "Callback notified whenever the board content changes.", "line": 3}]
+    },
+    {
+      "id": "mth:io.harborwatch.board.BoardListener.onChange(String)",
+      "kind": "method",
+      "name": "onChange",
+      "qualified_name": "io.harborwatch.board.BoardListener.onChange",
+      "parent": "ifc:io.harborwatch.board.BoardListener",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "parameters": [{"name": "topic", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/BoardListener.java",
+        "start_line": 6,
+        "end_line": 6
+      },
+      "returns": {"kind": "primitive", "name": "void"}
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+      "kind": "file",
+      "name": "TrackBoard.java",
+      "parent": "pkg:io.harborwatch.board",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.board.TrackBoard",
+      "kind": "class",
+      "name": "TrackBoard",
+      "qualified_name": "io.harborwatch.board.TrackBoard",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 9,
+        "end_line": 49
+      },
+      "comments": [
+        {
+          "kind": "javadoc",
+          "text": "In-memory blackboard holding the current track of every known vessel.",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "fld:io.harborwatch.board.TrackBoard.tracks",
+      "kind": "field",
+      "name": "tracks",
+      "qualified_name": "io.harborwatch.board.TrackBoard.tracks",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {
+        "kind": "ref",
+        "name": "Map",
+        "ref": "ext:java.util.Map",
+        "args": [
+          {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+          {"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}
+        ]
+      },
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 11,
+        "end_line": 11
+      }
+    },
+    {
+      "id": "fld:io.harborwatch.board.TrackBoard.listeners",
+      "kind": "field",
+      "name": "listeners",
+      "qualified_name": "io.harborwatch.board.TrackBoard.listeners",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {
+        "kind": "ref",
+        "name": "List",
+        "ref": "ext:java.util.List",
+        "args": [{"kind": "ref", "name": "BoardListener", "ref": "ifc:io.harborwatch.board.BoardListener"}]
+      },
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 13,
+        "end_line": 13
+      }
+    },
+    {
+      "id": "ctor:io.harborwatch.board.TrackBoard.TrackBoard()",
+      "kind": "constructor",
+      "name": "TrackBoard",
+      "qualified_name": "io.harborwatch.board.TrackBoard.TrackBoard",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 15,
+        "end_line": 18
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.board.TrackBoard.post(Track)",
+      "kind": "method",
+      "name": "post",
+      "qualified_name": "io.harborwatch.board.TrackBoard.post",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "entry", "type": {"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 20,
+        "end_line": 25
+      },
+      "returns": {"kind": "primitive", "name": "void"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "mth:io.harborwatch.board.TrackBoard.read(Predicate)",
+      "kind": "method",
+      "name": "read",
+      "qualified_name": "io.harborwatch.board.TrackBoard.read",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [
+        {
+          "name": "filter",
+          "type": {
+            "kind": "ref",
+            "name": "Predicate",
+            "ref": "ext:java.util.function.Predicate",
+            "args": [{"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}]
+          }
+        }
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 27,
+        "end_line": 33
+      },
+      "returns": {
+        "kind": "ref",
+        "name": "List",
+        "ref": "ext:java.util.List",
+        "args": [{"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}]
+      },
+      "annotations": ["Override"]
+    },
+    {
+      "id": "mth:io.harborwatch.board.TrackBoard.size()",
+      "kind": "method",
+      "name": "size",
+      "qualified_name": "io.harborwatch.board.TrackBoard.size",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 35,
+        "end_line": 37
+      },
+      "returns": {"kind": "primitive", "name": "int"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "mth:io.harborwatch.board.TrackBoard.subscribe(BoardListener)",
+      "kind": "method",
+      "name": "subscribe",
+      "qualified_name": "io.harborwatch.board.TrackBoard.subscribe",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [
+        {
+          "name": "listener",
+          "type": {"kind": "ref", "name": "BoardListener", "ref": "ifc:io.harborwatch.board.BoardListener"}
+        }
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 39,
+        "end_line": 41
+      },
+      "returns": {"kind": "primitive", "name": "void"}
+    },
+    {
+      "id": "mth:io.harborwatch.board.TrackBoard.notifyListeners(String)",
+      "kind": "method",
+      "name": "notifyListeners",
+      "qualified_name": "io.harborwatch.board.TrackBoard.notifyListeners",
+      "parent": "cls:io.harborwatch.board.TrackBoard",
+      "visibility": "private",
+      "modifiers": [],
+      "parameters": [{"name": "topic", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+        "start_line": 43,
+        "end_line": 47
+      },
+      "returns": {"kind": "primitive", "name": "void"}
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/SourceException.java",
+      "kind": "file",
+      "name": "SourceException.java",
+      "parent": "pkg:io.harborwatch.sources",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/SourceException.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.sources.SourceException",
+      "kind": "class",
+      "name": "SourceException",
+      "qualified_name": "io.harborwatch.sources.SourceException",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/SourceException.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/SourceException.java",
+        "start_line": 4,
+        "end_line": 10
+      },
+      "comments": [{"kind": "javadoc", "text": "Raised when a source cannot complete its work.", "line": 3}]
+    },
+    {
+      "id": "ctor:io.harborwatch.sources.SourceException.SourceException(String)",
+      "kind": "constructor",
+      "name": "SourceException",
+      "qualified_name": "io.harborwatch.sources.SourceException.SourceException",
+      "parent": "cls:io.harborwatch.sources.SourceException",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "message", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/SourceException.java",
+        "start_line": 6,
+        "end_line": 8
+      }
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+      "kind": "file",
+      "name": "KnowledgeSource.java",
+      "parent": "pkg:io.harborwatch.sources",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+      "language": "Java"
+    },
+    {
+      "id": "ifc:io.harborwatch.sources.KnowledgeSource",
+      "kind": "interface",
+      "name": "KnowledgeSource",
+      "qualified_name": "io.harborwatch.sources.KnowledgeSource",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+        "start_line": 6,
+        "end_line": 14
+      },
+      "comments": [
+        {
+          "kind": "javadoc",
+          "text": "An independent analysis component that can contribute to the shared board.",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.KnowledgeSource.getName()",
+      "kind": "method",
+      "name": "getName",
+      "qualified_name": "io.harborwatch.sources.KnowledgeSource.getName",
+      "parent": "ifc:io.harborwatch.sources.KnowledgeSource",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+        "start_line": 8,
+        "end_line": 8
+      },
+      "returns": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}
+    },
+    {
+      "id": "mth:io.harborwatch.sources.KnowledgeSource.isApplicable(TrackBoard)",
+      "kind": "method",
+      "name": "isApplicable",
+      "qualified_name": "io.harborwatch.sources.KnowledgeSource.isApplicable",
+      "parent": "ifc:io.harborwatch.sources.KnowledgeSource",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+        "start_line": 10,
+        "end_line": 10
+      },
+      "returns": {"kind": "primitive", "name": "boolean"}
+    },
+    {
+      "id": "mth:io.harborwatch.sources.KnowledgeSource.contribute(TrackBoard)",
+      "kind": "method",
+      "name": "contribute",
+      "qualified_name": "io.harborwatch.sources.KnowledgeSource.contribute",
+      "parent": "ifc:io.harborwatch.sources.KnowledgeSource",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+        "start_line": 12,
+        "end_line": 12
+      },
+      "returns": {"kind": "primitive", "name": "void"},
+      "throws": [{"kind": "ref", "name": "SourceException", "ref": "cls:io.harborwatch.sources.SourceException"}]
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AbstractKnowledgeSource.java",
+      "kind": "file",
+      "name": "AbstractKnowledgeSource.java",
+      "parent": "pkg:io.harborwatch.sources",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AbstractKnowledgeSource.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "kind": "class",
+      "name": "AbstractKnowledgeSource",
+      "qualified_name": "io.harborwatch.sources.AbstractKnowledgeSource",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AbstractKnowledgeSource.java",
+      "visibility": "public",
+      "modifiers": ["abstract"],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AbstractKnowledgeSource.java",
+        "start_line": 4,
+        "end_line": 16
+      },
+      "comments": [{"kind": "javadoc", "text": "Base class that stores the component name.", "line": 3}]
+    },
+    {
+      "id": "fld:io.harborwatch.sources.AbstractKnowledgeSource.name",
+      "kind": "field",
+      "name": "name",
+      "qualified_name": "io.harborwatch.sources.AbstractKnowledgeSource.name",
+      "parent": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AbstractKnowledgeSource.java",
+        "start_line": 6,
+        "end_line": 6
+      }
+    },
+    {
+      "id": "ctor:io.harborwatch.sources.AbstractKnowledgeSource.AbstractKnowledgeSource(String)",
+      "kind": "constructor",
+      "name": "AbstractKnowledgeSource",
+      "qualified_name": "io.harborwatch.sources.AbstractKnowledgeSource.AbstractKnowledgeSource",
+      "parent": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "visibility": "protected",
+      "modifiers": [],
+      "parameters": [{"name": "name", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AbstractKnowledgeSource.java",
+        "start_line": 8,
+        "end_line": 10
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.sources.AbstractKnowledgeSource.getName()",
+      "kind": "method",
+      "name": "getName",
+      "qualified_name": "io.harborwatch.sources.AbstractKnowledgeSource.getName",
+      "parent": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AbstractKnowledgeSource.java",
+        "start_line": 12,
+        "end_line": 14
+      },
+      "returns": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+      "kind": "file",
+      "name": "AisDecoder.java",
+      "parent": "pkg:io.harborwatch.sources",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.sources.AisDecoder",
+      "kind": "class",
+      "name": "AisDecoder",
+      "qualified_name": "io.harborwatch.sources.AisDecoder",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+        "start_line": 8,
+        "end_line": 50
+      },
+      "comments": [{"kind": "javadoc", "text": "Decodes NMEA AIS sentences from a TCP feed into vessel tracks.", "line": 7}]
+    },
+    {
+      "id": "fld:io.harborwatch.sources.AisDecoder.feedUrl",
+      "kind": "field",
+      "name": "feedUrl",
+      "qualified_name": "io.harborwatch.sources.AisDecoder.feedUrl",
+      "parent": "cls:io.harborwatch.sources.AisDecoder",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+        "start_line": 10,
+        "end_line": 10
+      }
+    },
+    {
+      "id": "ctor:io.harborwatch.sources.AisDecoder.AisDecoder(String)",
+      "kind": "constructor",
+      "name": "AisDecoder",
+      "qualified_name": "io.harborwatch.sources.AisDecoder.AisDecoder",
+      "parent": "cls:io.harborwatch.sources.AisDecoder",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "feedUrl", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+        "start_line": 12,
+        "end_line": 15
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.sources.AisDecoder.isApplicable(TrackBoard)",
+      "kind": "method",
+      "name": "isApplicable",
+      "qualified_name": "io.harborwatch.sources.AisDecoder.isApplicable",
+      "parent": "cls:io.harborwatch.sources.AisDecoder",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+        "start_line": 17,
+        "end_line": 19
+      },
+      "returns": {"kind": "primitive", "name": "boolean"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.AisDecoder.contribute(TrackBoard)",
+      "kind": "method",
+      "name": "contribute",
+      "qualified_name": "io.harborwatch.sources.AisDecoder.contribute",
+      "parent": "cls:io.harborwatch.sources.AisDecoder",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+        "start_line": 22,
+        "end_line": 35
+      },
+      "returns": {"kind": "primitive", "name": "void"},
+      "throws": [{"kind": "ref", "name": "SourceException", "ref": "cls:io.harborwatch.sources.SourceException"}],
+      "annotations": ["Override"],
+      "comments": [{"kind": "javadoc", "text": "Reads pending sentences and posts the resulting tracks.", "line": 21}]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.AisDecoder.decode(String)",
+      "kind": "method",
+      "name": "decode",
+      "qualified_name": "io.harborwatch.sources.AisDecoder.decode",
+      "parent": "cls:io.harborwatch.sources.AisDecoder",
+      "visibility": "private",
+      "modifiers": [],
+      "parameters": [{"name": "sentence", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+        "start_line": 37,
+        "end_line": 48
+      },
+      "returns": {"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+      "kind": "file",
+      "name": "RadarCorrelator.java",
+      "parent": "pkg:io.harborwatch.sources",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.sources.RadarCorrelator",
+      "kind": "class",
+      "name": "RadarCorrelator",
+      "qualified_name": "io.harborwatch.sources.RadarCorrelator",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+        "start_line": 8,
+        "end_line": 48
+      },
+      "comments": [
+        {
+          "kind": "javadoc",
+          "text": "Matches radar plots against existing AIS tracks and refines their position.",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "fld:io.harborwatch.sources.RadarCorrelator.toleranceMeters",
+      "kind": "field",
+      "name": "toleranceMeters",
+      "qualified_name": "io.harborwatch.sources.RadarCorrelator.toleranceMeters",
+      "parent": "cls:io.harborwatch.sources.RadarCorrelator",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "primitive", "name": "double"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+        "start_line": 10,
+        "end_line": 10
+      }
+    },
+    {
+      "id": "ctor:io.harborwatch.sources.RadarCorrelator.RadarCorrelator(double)",
+      "kind": "constructor",
+      "name": "RadarCorrelator",
+      "qualified_name": "io.harborwatch.sources.RadarCorrelator.RadarCorrelator",
+      "parent": "cls:io.harborwatch.sources.RadarCorrelator",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "toleranceMeters", "type": {"kind": "primitive", "name": "double"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+        "start_line": 12,
+        "end_line": 15
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.sources.RadarCorrelator.isApplicable(TrackBoard)",
+      "kind": "method",
+      "name": "isApplicable",
+      "qualified_name": "io.harborwatch.sources.RadarCorrelator.isApplicable",
+      "parent": "cls:io.harborwatch.sources.RadarCorrelator",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+        "start_line": 17,
+        "end_line": 19
+      },
+      "returns": {"kind": "primitive", "name": "boolean"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.RadarCorrelator.contribute(TrackBoard)",
+      "kind": "method",
+      "name": "contribute",
+      "qualified_name": "io.harborwatch.sources.RadarCorrelator.contribute",
+      "parent": "cls:io.harborwatch.sources.RadarCorrelator",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+        "start_line": 21,
+        "end_line": 36
+      },
+      "returns": {"kind": "primitive", "name": "void"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.RadarCorrelator.correlate(Track,Track)",
+      "kind": "method",
+      "name": "correlate",
+      "qualified_name": "io.harborwatch.sources.RadarCorrelator.correlate",
+      "parent": "cls:io.harborwatch.sources.RadarCorrelator",
+      "visibility": "private",
+      "modifiers": [],
+      "parameters": [
+        {"name": "a", "type": {"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}},
+        {"name": "b", "type": {"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}}
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+        "start_line": 38,
+        "end_line": 46
+      },
+      "returns": {"kind": "primitive", "name": "boolean"}
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "kind": "file",
+      "name": "AnomalyDetector.java",
+      "parent": "pkg:io.harborwatch.sources",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.sources.AnomalyDetector",
+      "kind": "class",
+      "name": "AnomalyDetector",
+      "qualified_name": "io.harborwatch.sources.AnomalyDetector",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+        "start_line": 10,
+        "end_line": 42
+      },
+      "comments": [{"kind": "javadoc", "text": "Flags tracks whose behaviour looks implausible.", "line": 9}]
+    },
+    {
+      "id": "fld:io.harborwatch.sources.AnomalyDetector.MAX_SPEED_KNOTS",
+      "kind": "field",
+      "name": "MAX_SPEED_KNOTS",
+      "qualified_name": "io.harborwatch.sources.AnomalyDetector.MAX_SPEED_KNOTS",
+      "parent": "cls:io.harborwatch.sources.AnomalyDetector",
+      "visibility": "public",
+      "modifiers": ["static", "final"],
+      "type": {"kind": "primitive", "name": "double"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+        "start_line": 13,
+        "end_line": 13
+      },
+      "constant_value": "45.0",
+      "comments": [{"kind": "javadoc", "text": "Speeds above this value are treated as sensor errors or spoofing.", "line": 12}]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.AnomalyDetector.isApplicable(TrackBoard)",
+      "kind": "method",
+      "name": "isApplicable",
+      "qualified_name": "io.harborwatch.sources.AnomalyDetector.isApplicable",
+      "parent": "cls:io.harborwatch.sources.AnomalyDetector",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+        "start_line": 15,
+        "end_line": 17
+      },
+      "returns": {"kind": "primitive", "name": "boolean"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.AnomalyDetector.contribute(TrackBoard)",
+      "kind": "method",
+      "name": "contribute",
+      "qualified_name": "io.harborwatch.sources.AnomalyDetector.contribute",
+      "parent": "cls:io.harborwatch.sources.AnomalyDetector",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+        "start_line": 19,
+        "end_line": 29
+      },
+      "returns": {"kind": "primitive", "name": "void"},
+      "annotations": ["Override"],
+      "comments": [{"kind": "line", "text": "TODO: make the speed threshold configurable per vessel class", "line": 24}]
+    },
+    {
+      "id": "mth:io.harborwatch.sources.AnomalyDetector.check(Track)",
+      "kind": "method",
+      "name": "check",
+      "qualified_name": "io.harborwatch.sources.AnomalyDetector.check",
+      "parent": "cls:io.harborwatch.sources.AnomalyDetector",
+      "visibility": "private",
+      "modifiers": [],
+      "parameters": [{"name": "track", "type": {"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+        "start_line": 31,
+        "end_line": 40
+      },
+      "returns": {
+        "kind": "ref",
+        "name": "Optional",
+        "ref": "ext:java.util.Optional",
+        "args": [{"kind": "ref", "name": "Alert", "ref": "cls:io.harborwatch.model.Alert"}]
+      }
+    },
+    {
+      "id": "file:harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "kind": "file",
+      "name": "ControlShell.java",
+      "parent": "pkg:io.harborwatch.control",
+      "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.control.ControlShell",
+      "kind": "class",
+      "name": "ControlShell",
+      "qualified_name": "io.harborwatch.control.ControlShell",
+      "parent": "file:harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "visibility": "public",
+      "modifiers": ["final"],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 10,
+        "end_line": 76
+      },
+      "comments": [
+        {
+          "kind": "javadoc",
+          "text": "Decides which component runs next by inspecting the current board state.",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "fld:io.harborwatch.control.ControlShell.MAX_SKIPPED",
+      "kind": "field",
+      "name": "MAX_SKIPPED",
+      "qualified_name": "io.harborwatch.control.ControlShell.MAX_SKIPPED",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "private",
+      "modifiers": ["static", "final"],
+      "type": {"kind": "primitive", "name": "int"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 12,
+        "end_line": 12
+      },
+      "constant_value": "3"
+    },
+    {
+      "id": "fld:io.harborwatch.control.ControlShell.board",
+      "kind": "field",
+      "name": "board",
+      "qualified_name": "io.harborwatch.control.ControlShell.board",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 14,
+        "end_line": 14
+      }
+    },
+    {
+      "id": "fld:io.harborwatch.control.ControlShell.sources",
+      "kind": "field",
+      "name": "sources",
+      "qualified_name": "io.harborwatch.control.ControlShell.sources",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {
+        "kind": "ref",
+        "name": "List",
+        "ref": "ext:java.util.List",
+        "args": [{"kind": "ref", "name": "KnowledgeSource", "ref": "ifc:io.harborwatch.sources.KnowledgeSource"}]
+      },
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 16,
+        "end_line": 16
+      }
+    },
+    {
+      "id": "ctor:io.harborwatch.control.ControlShell.ControlShell(TrackBoard)",
+      "kind": "constructor",
+      "name": "ControlShell",
+      "qualified_name": "io.harborwatch.control.ControlShell.ControlShell",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 18,
+        "end_line": 21
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.control.ControlShell.register(KnowledgeSource)",
+      "kind": "method",
+      "name": "register",
+      "qualified_name": "io.harborwatch.control.ControlShell.register",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [
+        {
+          "name": "source",
+          "type": {"kind": "ref", "name": "KnowledgeSource", "ref": "ifc:io.harborwatch.sources.KnowledgeSource"}
+        }
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 23,
+        "end_line": 25
+      },
+      "returns": {"kind": "primitive", "name": "void"}
+    },
+    {
+      "id": "mth:io.harborwatch.control.ControlShell.selectNext()",
+      "kind": "method",
+      "name": "selectNext",
+      "qualified_name": "io.harborwatch.control.ControlShell.selectNext",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 28,
+        "end_line": 36
+      },
+      "returns": {
+        "kind": "ref",
+        "name": "Optional",
+        "ref": "ext:java.util.Optional",
+        "args": [{"kind": "ref", "name": "KnowledgeSource", "ref": "ifc:io.harborwatch.sources.KnowledgeSource"}]
+      },
+      "comments": [{"kind": "javadoc", "text": "Picks the first applicable source for the current board content.", "line": 27}]
+    },
+    {
+      "id": "cls:io.harborwatch.control.ControlShell.CycleStats",
+      "kind": "class",
+      "name": "CycleStats",
+      "qualified_name": "io.harborwatch.control.ControlShell.CycleStats",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "public",
+      "modifiers": ["static", "final"],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 39,
+        "end_line": 54
+      },
+      "comments": [{"kind": "javadoc", "text": "Counters describing one scheduling cycle.", "line": 38}]
+    },
+    {
+      "id": "fld:io.harborwatch.control.ControlShell.CycleStats.executed",
+      "kind": "field",
+      "name": "executed",
+      "qualified_name": "io.harborwatch.control.ControlShell.CycleStats.executed",
+      "parent": "cls:io.harborwatch.control.ControlShell.CycleStats",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "primitive", "name": "int"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 41,
+        "end_line": 41
+      }
+    },
+    {
+      "id": "fld:io.harborwatch.control.ControlShell.CycleStats.skipped",
+      "kind": "field",
+      "name": "skipped",
+      "qualified_name": "io.harborwatch.control.ControlShell.CycleStats.skipped",
+      "parent": "cls:io.harborwatch.control.ControlShell.CycleStats",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "primitive", "name": "int"},
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 43,
+        "end_line": 43
+      }
+    },
+    {
+      "id": "ctor:io.harborwatch.control.ControlShell.CycleStats.CycleStats(int,int)",
+      "kind": "constructor",
+      "name": "CycleStats",
+      "qualified_name": "io.harborwatch.control.ControlShell.CycleStats.CycleStats",
+      "parent": "cls:io.harborwatch.control.ControlShell.CycleStats",
+      "visibility": "package",
+      "modifiers": [],
+      "parameters": [
+        {"name": "executed", "type": {"kind": "primitive", "name": "int"}},
+        {"name": "skipped", "type": {"kind": "primitive", "name": "int"}}
+      ],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 45,
+        "end_line": 48
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.control.ControlShell.CycleStats.getExecuted()",
+      "kind": "method",
+      "name": "getExecuted",
+      "qualified_name": "io.harborwatch.control.ControlShell.CycleStats.getExecuted",
+      "parent": "cls:io.harborwatch.control.ControlShell.CycleStats",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 50,
+        "end_line": 52
+      },
+      "returns": {"kind": "primitive", "name": "int"}
+    },
+    {
+      "id": "mth:io.harborwatch.control.ControlShell.runCycle()",
+      "kind": "method",
+      "name": "runCycle",
+      "qualified_name": "io.harborwatch.control.ControlShell.runCycle",
+      "parent": "cls:io.harborwatch.control.ControlShell",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [],
+      "location": {
+        "path": "harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+        "start_line": 57,
+        "end_line": 74
+      },
+      "returns": {"kind": "ref", "name": "CycleStats", "ref": "cls:io.harborwatch.control.ControlShell.CycleStats"},
+      "comments": [{"kind": "javadoc", "text": "Runs every applicable source once.", "line": 56}]
+    },
+    {
+      "id": "file:harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+      "kind": "file",
+      "name": "AlertConsoleListener.java",
+      "parent": "pkg:io.harborwatch.app",
+      "path": "harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.app.AlertConsoleListener",
+      "kind": "class",
+      "name": "AlertConsoleListener",
+      "qualified_name": "io.harborwatch.app.AlertConsoleListener",
+      "parent": "file:harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+        "start_line": 7,
+        "end_line": 19
+      },
+      "comments": [{"kind": "javadoc", "text": "Prints a line to the console whenever the board changes.", "line": 6}]
+    },
+    {
+      "id": "fld:io.harborwatch.app.AlertConsoleListener.out",
+      "kind": "field",
+      "name": "out",
+      "qualified_name": "io.harborwatch.app.AlertConsoleListener.out",
+      "parent": "cls:io.harborwatch.app.AlertConsoleListener",
+      "visibility": "private",
+      "modifiers": ["final"],
+      "type": {"kind": "ref", "name": "PrintStream", "ref": "ext:java.io.PrintStream"},
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+        "start_line": 9,
+        "end_line": 9
+      }
+    },
+    {
+      "id": "ctor:io.harborwatch.app.AlertConsoleListener.AlertConsoleListener(PrintStream)",
+      "kind": "constructor",
+      "name": "AlertConsoleListener",
+      "qualified_name": "io.harborwatch.app.AlertConsoleListener.AlertConsoleListener",
+      "parent": "cls:io.harborwatch.app.AlertConsoleListener",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "out", "type": {"kind": "ref", "name": "PrintStream", "ref": "ext:java.io.PrintStream"}}],
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+        "start_line": 11,
+        "end_line": 13
+      }
+    },
+    {
+      "id": "mth:io.harborwatch.app.AlertConsoleListener.onChange(String)",
+      "kind": "method",
+      "name": "onChange",
+      "qualified_name": "io.harborwatch.app.AlertConsoleListener.onChange",
+      "parent": "cls:io.harborwatch.app.AlertConsoleListener",
+      "visibility": "public",
+      "modifiers": [],
+      "parameters": [{"name": "topic", "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}],
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+        "start_line": 15,
+        "end_line": 17
+      },
+      "returns": {"kind": "primitive", "name": "void"},
+      "annotations": ["Override"]
+    },
+    {
+      "id": "file:harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "kind": "file",
+      "name": "HarborWatchApp.java",
+      "parent": "pkg:io.harborwatch.app",
+      "path": "harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "language": "Java"
+    },
+    {
+      "id": "cls:io.harborwatch.app.HarborWatchApp",
+      "kind": "class",
+      "name": "HarborWatchApp",
+      "qualified_name": "io.harborwatch.app.HarborWatchApp",
+      "parent": "file:harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "visibility": "public",
+      "modifiers": [],
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+        "start_line": 10,
+        "end_line": 37
+      },
+      "comments": [{"kind": "javadoc", "text": "Command-line entry point that wires the components together.", "line": 9}]
+    },
+    {
+      "id": "fld:io.harborwatch.app.HarborWatchApp.DEFAULT_FEED",
+      "kind": "field",
+      "name": "DEFAULT_FEED",
+      "qualified_name": "io.harborwatch.app.HarborWatchApp.DEFAULT_FEED",
+      "parent": "cls:io.harborwatch.app.HarborWatchApp",
+      "visibility": "private",
+      "modifiers": ["static", "final"],
+      "type": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"},
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+        "start_line": 12,
+        "end_line": 12
+      },
+      "constant_value": "tcp://ais.example.org:5631"
+    },
+    {
+      "id": "mth:io.harborwatch.app.HarborWatchApp.main(String[])",
+      "kind": "method",
+      "name": "main",
+      "qualified_name": "io.harborwatch.app.HarborWatchApp.main",
+      "parent": "cls:io.harborwatch.app.HarborWatchApp",
+      "visibility": "public",
+      "modifiers": ["static"],
+      "parameters": [
+        {
+          "name": "args",
+          "type": {"kind": "array", "element": {"kind": "ref", "name": "String", "ref": "ext:java.lang.String"}}
+        }
+      ],
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+        "start_line": 14,
+        "end_line": 25
+      },
+      "returns": {"kind": "primitive", "name": "void"}
+    },
+    {
+      "id": "mth:io.harborwatch.app.HarborWatchApp.assemble(TrackBoard)",
+      "kind": "method",
+      "name": "assemble",
+      "qualified_name": "io.harborwatch.app.HarborWatchApp.assemble",
+      "parent": "cls:io.harborwatch.app.HarborWatchApp",
+      "visibility": "private",
+      "modifiers": ["static"],
+      "parameters": [{"name": "board", "type": {"kind": "ref", "name": "TrackBoard", "ref": "cls:io.harborwatch.board.TrackBoard"}}],
+      "location": {
+        "path": "harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+        "start_line": 27,
+        "end_line": 35
+      },
+      "returns": {"kind": "ref", "name": "ControlShell", "ref": "cls:io.harborwatch.control.ControlShell"}
+    }
+  ],
+  "external_symbols": [
+    {
+      "id": "ext:java.lang.String",
+      "kind": "class",
+      "name": "String",
+      "qualified_name": "java.lang.String",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public", "final"]
+    },
+    {
+      "id": "ext:java.lang.Exception",
+      "kind": "class",
+      "name": "Exception",
+      "qualified_name": "java.lang.Exception",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public"]
+    },
+    {
+      "id": "ext:java.time.Instant",
+      "kind": "class",
+      "name": "Instant",
+      "qualified_name": "java.time.Instant",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public", "final"]
+    },
+    {
+      "id": "ext:java.io.PrintStream",
+      "kind": "class",
+      "name": "PrintStream",
+      "qualified_name": "java.io.PrintStream",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public"]
+    },
+    {
+      "id": "ext:java.util.List",
+      "kind": "interface",
+      "name": "List",
+      "qualified_name": "java.util.List",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public"],
+      "type_parameters": [{"id": "tvar:java.util.List.E", "name": "E"}]
+    },
+    {
+      "id": "ext:java.util.Map",
+      "kind": "interface",
+      "name": "Map",
+      "qualified_name": "java.util.Map",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public"],
+      "type_parameters": [{"id": "tvar:java.util.Map.K", "name": "K"}, {"id": "tvar:java.util.Map.V", "name": "V"}]
+    },
+    {
+      "id": "ext:java.util.Optional",
+      "kind": "class",
+      "name": "Optional",
+      "qualified_name": "java.util.Optional",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public"],
+      "type_parameters": [{"id": "tvar:java.util.Optional.T", "name": "T"}]
+    },
+    {
+      "id": "ext:java.util.function.Predicate",
+      "kind": "interface",
+      "name": "Predicate",
+      "qualified_name": "java.util.function.Predicate",
+      "parent": "lib:jdk",
+      "external": true,
+      "modifiers": ["public"],
+      "type_parameters": [{"id": "tvar:java.util.function.Predicate.T", "name": "T"}]
+    }
+  ],
+  "relations": [
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/model/Track.java",
+      "target": "ext:java.time.Instant",
+      "id": "rel-0001"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+      "target": "ext:java.util.List",
+      "id": "rel-0002"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/Blackboard.java",
+      "target": "ext:java.util.function.Predicate",
+      "id": "rel-0003"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+      "target": "cls:io.harborwatch.model.Track",
+      "id": "rel-0004"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+      "target": "ext:java.util.List",
+      "id": "rel-0005"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+      "target": "ext:java.util.Map",
+      "id": "rel-0006"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/board/TrackBoard.java",
+      "target": "ext:java.util.function.Predicate",
+      "id": "rel-0007"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/KnowledgeSource.java",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0008"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0009"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+      "target": "cls:io.harborwatch.model.Track",
+      "id": "rel-0010"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AisDecoder.java",
+      "target": "cls:io.harborwatch.model.Position",
+      "id": "rel-0011"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0012"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+      "target": "cls:io.harborwatch.model.Track",
+      "id": "rel-0013"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/RadarCorrelator.java",
+      "target": "ext:java.util.List",
+      "id": "rel-0014"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0015"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "target": "cls:io.harborwatch.model.Alert",
+      "id": "rel-0016"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "target": "enum:io.harborwatch.model.Severity",
+      "id": "rel-0017"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "target": "cls:io.harborwatch.model.Track",
+      "id": "rel-0018"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/sources/AnomalyDetector.java",
+      "target": "ext:java.util.Optional",
+      "id": "rel-0019"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0020"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "target": "ifc:io.harborwatch.sources.KnowledgeSource",
+      "id": "rel-0021"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "target": "cls:io.harborwatch.sources.SourceException",
+      "id": "rel-0022"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "target": "ext:java.util.List",
+      "id": "rel-0023"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-engine/src/main/java/io/harborwatch/control/ControlShell.java",
+      "target": "ext:java.util.Optional",
+      "id": "rel-0024"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+      "target": "ifc:io.harborwatch.board.BoardListener",
+      "id": "rel-0025"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-app/src/main/java/io/harborwatch/app/AlertConsoleListener.java",
+      "target": "ext:java.io.PrintStream",
+      "id": "rel-0026"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0027"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "target": "cls:io.harborwatch.control.ControlShell",
+      "id": "rel-0028"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "target": "cls:io.harborwatch.sources.AisDecoder",
+      "id": "rel-0029"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "target": "cls:io.harborwatch.sources.RadarCorrelator",
+      "id": "rel-0030"
+    },
+    {
+      "type": "imports",
+      "source": "file:harbor-watch-app/src/main/java/io/harborwatch/app/HarborWatchApp.java",
+      "target": "cls:io.harborwatch.sources.AnomalyDetector",
+      "id": "rel-0031"
+    },
+    {
+      "type": "extends",
+      "source": "cls:io.harborwatch.sources.AisDecoder",
+      "target": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "id": "rel-0032"
+    },
+    {
+      "type": "extends",
+      "source": "cls:io.harborwatch.sources.RadarCorrelator",
+      "target": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "id": "rel-0033"
+    },
+    {
+      "type": "extends",
+      "source": "cls:io.harborwatch.sources.AnomalyDetector",
+      "target": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "id": "rel-0034"
+    },
+    {
+      "type": "extends",
+      "source": "cls:io.harborwatch.sources.SourceException",
+      "target": "ext:java.lang.Exception",
+      "id": "rel-0035"
+    },
+    {
+      "type": "implements",
+      "source": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+      "target": "ifc:io.harborwatch.sources.KnowledgeSource",
+      "id": "rel-0036"
+    },
+    {
+      "type": "implements",
+      "source": "cls:io.harborwatch.board.TrackBoard",
+      "target": "ifc:io.harborwatch.board.Blackboard",
+      "type_args": [{"kind": "ref", "name": "Track", "ref": "cls:io.harborwatch.model.Track"}],
+      "id": "rel-0037"
+    },
+    {
+      "type": "implements",
+      "source": "cls:io.harborwatch.app.AlertConsoleListener",
+      "target": "ifc:io.harborwatch.board.BoardListener",
+      "id": "rel-0038"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.board.TrackBoard.post(Track)",
+      "target": "mth:io.harborwatch.board.Blackboard.post(T)",
+      "id": "rel-0039"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.board.TrackBoard.read(Predicate)",
+      "target": "mth:io.harborwatch.board.Blackboard.read(Predicate)",
+      "id": "rel-0040"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.board.TrackBoard.size()",
+      "target": "mth:io.harborwatch.board.Blackboard.size()",
+      "id": "rel-0041"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.sources.AbstractKnowledgeSource.getName()",
+      "target": "mth:io.harborwatch.sources.KnowledgeSource.getName()",
+      "id": "rel-0042"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.sources.AisDecoder.isApplicable(TrackBoard)",
+      "target": "mth:io.harborwatch.sources.KnowledgeSource.isApplicable(TrackBoard)",
+      "id": "rel-0043"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.sources.AisDecoder.contribute(TrackBoard)",
+      "target": "mth:io.harborwatch.sources.KnowledgeSource.contribute(TrackBoard)",
+      "id": "rel-0044"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.sources.RadarCorrelator.isApplicable(TrackBoard)",
+      "target": "mth:io.harborwatch.sources.KnowledgeSource.isApplicable(TrackBoard)",
+      "id": "rel-0045"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.sources.RadarCorrelator.contribute(TrackBoard)",
+      "target": "mth:io.harborwatch.sources.KnowledgeSource.contribute(TrackBoard)",
+      "id": "rel-0046"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.sources.AnomalyDetector.isApplicable(TrackBoard)",
+      "target": "mth:io.harborwatch.sources.KnowledgeSource.isApplicable(TrackBoard)",
+      "id": "rel-0047"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.sources.AnomalyDetector.contribute(TrackBoard)",
+      "target": "mth:io.harborwatch.sources.KnowledgeSource.contribute(TrackBoard)",
+      "id": "rel-0048"
+    },
+    {
+      "type": "overrides",
+      "source": "mth:io.harborwatch.app.AlertConsoleListener.onChange(String)",
+      "target": "mth:io.harborwatch.board.BoardListener.onChange(String)",
+      "id": "rel-0049"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.control.ControlShell",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0050"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.control.ControlShell",
+      "target": "ifc:io.harborwatch.sources.KnowledgeSource",
+      "id": "rel-0051"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.app.HarborWatchApp",
+      "target": "cls:io.harborwatch.control.ControlShell",
+      "id": "rel-0052"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.app.HarborWatchApp",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0053"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.sources.AisDecoder",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0054"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.sources.RadarCorrelator",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0055"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.sources.AnomalyDetector",
+      "target": "cls:io.harborwatch.board.TrackBoard",
+      "id": "rel-0056"
+    },
+    {
+      "type": "uses",
+      "source": "cls:io.harborwatch.board.TrackBoard",
+      "target": "ifc:io.harborwatch.board.BoardListener",
+      "id": "rel-0057"
+    }
+  ],
+  "calls": [
+    {
+      "caller": "mth:io.harborwatch.board.TrackBoard.post(Track)",
+      "callee": "mth:io.harborwatch.board.TrackBoard.notifyListeners(String)",
+      "line": 22,
+      "id": "call-0001"
+    },
+    {
+      "caller": "mth:io.harborwatch.control.ControlShell.selectNext()",
+      "callee": "mth:io.harborwatch.sources.KnowledgeSource.isApplicable(TrackBoard)",
+      "line": 30,
+      "id": "call-0002"
+    },
+    {
+      "caller": "mth:io.harborwatch.control.ControlShell.runCycle()",
+      "callee": "mth:io.harborwatch.control.ControlShell.selectNext()",
+      "line": 59,
+      "id": "call-0003"
+    },
+    {
+      "caller": "mth:io.harborwatch.control.ControlShell.runCycle()",
+      "callee": "mth:io.harborwatch.sources.KnowledgeSource.contribute(TrackBoard)",
+      "line": 59,
+      "id": "call-0004"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.AisDecoder.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.sources.AisDecoder.decode(String)",
+      "line": 24,
+      "id": "call-0005"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.AisDecoder.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.board.TrackBoard.post(Track)",
+      "line": 24,
+      "id": "call-0006"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.RadarCorrelator.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.board.TrackBoard.read(Predicate)",
+      "line": 23,
+      "id": "call-0007"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.RadarCorrelator.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.sources.RadarCorrelator.correlate(Track,Track)",
+      "line": 23,
+      "id": "call-0008"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.RadarCorrelator.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.board.TrackBoard.post(Track)",
+      "line": 23,
+      "id": "call-0009"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.AnomalyDetector.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.board.TrackBoard.read(Predicate)",
+      "line": 21,
+      "id": "call-0010"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.AnomalyDetector.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.sources.AnomalyDetector.check(Track)",
+      "line": 21,
+      "id": "call-0011"
+    },
+    {
+      "caller": "mth:io.harborwatch.sources.AnomalyDetector.contribute(TrackBoard)",
+      "callee": "mth:io.harborwatch.board.TrackBoard.post(Track)",
+      "line": 21,
+      "id": "call-0012"
+    },
+    {
+      "caller": "mth:io.harborwatch.app.HarborWatchApp.main(String[])",
+      "callee": "mth:io.harborwatch.app.HarborWatchApp.assemble(TrackBoard)",
+      "line": 16,
+      "id": "call-0013"
+    },
+    {
+      "caller": "mth:io.harborwatch.app.HarborWatchApp.main(String[])",
+      "callee": "mth:io.harborwatch.control.ControlShell.runCycle()",
+      "line": 16,
+      "id": "call-0014"
+    },
+    {
+      "caller": "mth:io.harborwatch.app.HarborWatchApp.main(String[])",
+      "callee": "mth:io.harborwatch.board.TrackBoard.subscribe(BoardListener)",
+      "line": 16,
+      "id": "call-0015"
+    },
+    {
+      "caller": "mth:io.harborwatch.app.HarborWatchApp.assemble(TrackBoard)",
+      "callee": "mth:io.harborwatch.control.ControlShell.register(KnowledgeSource)",
+      "line": 29,
+      "id": "call-0016"
+    }
+  ],
+  "analysis": {
+    "engine": {"name": "repolens-insight", "version": "0.9.2", "method": "static heuristics + dependency clustering"},
+    "detected_patterns": [
+      {
+        "name": "blackboard",
+        "confidence": 0.93,
+        "summary": "Independent analysis components (AIS decoding, radar correlation, anomaly detection) read from and write to one shared track store, while a control component chooses which component runs next based on the store's current content.",
+        "evidence": [
+          "cls:io.harborwatch.board.TrackBoard",
+          "ifc:io.harborwatch.sources.KnowledgeSource",
+          "cls:io.harborwatch.sources.AisDecoder",
+          "cls:io.harborwatch.sources.RadarCorrelator",
+          "cls:io.harborwatch.sources.AnomalyDetector",
+          "cls:io.harborwatch.control.ControlShell"
+        ]
+      },
+      {
+        "name": "observer",
+        "confidence": 0.86,
+        "summary": "TrackBoard notifies registered BoardListener callbacks whenever its content changes.",
+        "evidence": [
+          "cls:io.harborwatch.board.TrackBoard",
+          "ifc:io.harborwatch.board.BoardListener",
+          "cls:io.harborwatch.app.AlertConsoleListener"
+        ]
+      },
+      {
+        "name": "client-server",
+        "confidence": 0.38,
+        "summary": "AisDecoder opens a TCP connection to a remote feed; no server code exists in this repository.",
+        "evidence": ["cls:io.harborwatch.sources.AisDecoder"]
+      }
+    ],
+    "element_tags": [
+      {
+        "element": "cls:io.harborwatch.board.TrackBoard",
+        "tag": "blackboard",
+        "confidence": 0.97,
+        "evidence": "Holds shared state; written by 3 components and read by 4."
+      },
+      {
+        "element": "cls:io.harborwatch.control.ControlShell",
+        "tag": "controller",
+        "confidence": 0.91,
+        "evidence": "Selects the next component to run based on board content."
+      },
+      {
+        "element": "ifc:io.harborwatch.sources.KnowledgeSource",
+        "tag": "knowledge source",
+        "confidence": 0.81,
+        "evidence": "Common contract implemented by every analysis component."
+      },
+      {
+        "element": "cls:io.harborwatch.sources.AisDecoder",
+        "tag": "knowledge source",
+        "confidence": 0.94,
+        "evidence": "Implements KnowledgeSource and posts to TrackBoard."
+      },
+      {
+        "element": "cls:io.harborwatch.sources.RadarCorrelator",
+        "tag": "Knowledge-Source",
+        "confidence": 0.93,
+        "evidence": "Implements KnowledgeSource; reads and writes TrackBoard."
+      },
+      {
+        "element": "cls:io.harborwatch.sources.AnomalyDetector",
+        "tag": "knowledge_source",
+        "confidence": 0.92,
+        "evidence": "Implements KnowledgeSource; reads and writes TrackBoard."
+      },
+      {
+        "element": "cls:io.harborwatch.sources.AbstractKnowledgeSource",
+        "tag": "knowledge source",
+        "confidence": 0.55,
+        "evidence": "Abstract base of the analysis components; holds no board logic itself."
+      },
+      {
+        "element": "cls:io.harborwatch.sources.AisDecoder",
+        "tag": "client",
+        "confidence": 0.71,
+        "evidence": "Initiates an outbound TCP connection to feedUrl."
+      },
+      {
+        "element": "cls:io.harborwatch.app.AlertConsoleListener",
+        "tag": "observer",
+        "confidence": 0.84,
+        "evidence": "Implements BoardListener."
+      },
+      {
+        "element": "cls:io.harborwatch.model.Track",
+        "tag": "entity",
+        "confidence": 0.8,
+        "evidence": "Identity-bearing data holder."
+      }
+    ],
+    "interactions": [
+      {
+        "id": "int-001",
+        "source": "cls:io.harborwatch.sources.AisDecoder",
+        "target": "cls:io.harborwatch.board.TrackBoard",
+        "category": "shared-data-access",
+        "mechanism": "in-process method call (post)",
+        "confidence": 0.94
+      },
+      {
+        "id": "int-002",
+        "source": "cls:io.harborwatch.sources.RadarCorrelator",
+        "target": "cls:io.harborwatch.board.TrackBoard",
+        "category": "shared-data-access",
+        "mechanism": "in-process method calls (read, post)",
+        "confidence": 0.93
+      },
+      {
+        "id": "int-003",
+        "source": "cls:io.harborwatch.sources.AnomalyDetector",
+        "target": "cls:io.harborwatch.board.TrackBoard",
+        "category": "shared-data-access",
+        "mechanism": "in-process method calls (read, post)",
+        "confidence": 0.92
+      },
+      {
+        "id": "int-004",
+        "source": "cls:io.harborwatch.control.ControlShell",
+        "target": "ifc:io.harborwatch.sources.KnowledgeSource",
+        "category": "activation",
+        "mechanism": "in-process method calls (isApplicable, contribute)",
+        "confidence": 0.88
+      },
+      {
+        "id": "int-005",
+        "source": "cls:io.harborwatch.board.TrackBoard",
+        "target": "ifc:io.harborwatch.board.BoardListener",
+        "category": "event-notification",
+        "mechanism": "observer callback (onChange)",
+        "confidence": 0.81
+      },
+      {
+        "id": "int-006",
+        "source": "cls:io.harborwatch.sources.AisDecoder",
+        "target": "system:ais-feed",
+        "category": "data-feed",
+        "mechanism": "TCP socket, NMEA 0183 sentences",
+        "confidence": 0.77
+      },
+      {
+        "id": "int-007",
+        "source": "cls:io.harborwatch.app.HarborWatchApp",
+        "target": "cls:io.harborwatch.board.TrackBoard",
+        "category": "wiring",
+        "mechanism": "constructor injection",
+        "confidence": 0.52
+      }
+    ]
+  },
+  "summary": {"symbols": 110, "external_symbols": 8, "relations": 57, "calls": 16}
+}

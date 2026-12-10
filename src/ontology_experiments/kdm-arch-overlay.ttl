@@ -1,0 +1,167 @@
+# =============================================================================
+# Architecture overlay for KDM Code instances
+#
+# To add a style or role: add an individual below. The converter
+# (repo_to_kdm.py) reads this file to validate styles and roles, matching on
+# rdfs:label ignoring case, spaces and hyphens.
+# =============================================================================
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix code: <http://example.org/kdm/code#> .
+@prefix arch: <http://example.org/kdm/arch#> .
+
+<http://example.org/kdm/arch> a owl:Ontology ;
+    dcterms:title "Architecture overlay for KDM Code instances"@en ;
+    dcterms:description "Non-normative vocabulary for repositories, architectural styles, roles and connectors, layered on the KDM Code package ontology."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <http://example.org/kdm/code> .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+
+# ----------------------------------------------------------------------------
+# Classes
+# ----------------------------------------------------------------------------
+arch:Repository a owl:Class ;
+    rdfs:label "Repository"@en ;
+    rdfs:comment "A source code repository that is analyzed. Linked to the KDM code model extracted from it and to the architectural style it implements."@en .
+
+arch:ArchitecturalStyle a owl:Class ;
+    rdfs:label "ArchitecturalStyle"@en ;
+    rdfs:comment "A named architectural style or pattern, such as Client-Server or Blackboard."@en .
+
+arch:ArchitecturalRole a owl:Class ;
+    rdfs:label "ArchitecturalRole"@en ;
+    rdfs:comment "A role that a code element plays in an architectural style, for example Client or KnowledgeSource."@en .
+
+arch:Connector a owl:Class ;
+    rdfs:label "Connector"@en ;
+    rdfs:comment "An architectural connector: a conceptual interaction between two code elements, with a kind and optional protocol."@en .
+
+[ a owl:AllDisjointClasses ; owl:members ( arch:Repository arch:ArchitecturalStyle arch:ArchitecturalRole arch:Connector ) ] .
+
+# ----------------------------------------------------------------------------
+# Object properties
+# ----------------------------------------------------------------------------
+arch:hasCodeModel a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "hasCodeModel"@en ;
+    rdfs:domain arch:Repository ;
+    rdfs:range code:CodeModel ;
+    rdfs:comment "The KDM code model extracted from the repository."@en .
+
+arch:implementsStyle a owl:ObjectProperty ;
+    rdfs:label "implementsStyle"@en ;
+    rdfs:domain arch:Repository ;
+    rdfs:range arch:ArchitecturalStyle ;
+    rdfs:comment "The architectural style that the repository implements."@en .
+
+arch:hasRole a owl:ObjectProperty ;
+    rdfs:label "hasRole"@en ;
+    rdfs:domain code:AbstractCodeElement ;
+    rdfs:range arch:ArchitecturalRole ;
+    rdfs:comment "A role that the code element plays in the architecture."@en .
+
+arch:inStyle a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "inStyle"@en ;
+    rdfs:domain arch:ArchitecturalRole ;
+    rdfs:range arch:ArchitecturalStyle ;
+    rdfs:comment "The architectural style that defines the role."@en .
+
+arch:hasConnector a owl:ObjectProperty ;
+    rdfs:label "hasConnector"@en ;
+    rdfs:domain arch:Repository ;
+    rdfs:range arch:Connector ;
+    rdfs:comment "A connector of the repository's architecture."@en .
+
+arch:connectorSource a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "connectorSource"@en ;
+    rdfs:domain arch:Connector ;
+    rdfs:range code:AbstractCodeElement ;
+    rdfs:comment "Code element at the initiating end of the connector."@en .
+
+arch:connectorTarget a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "connectorTarget"@en ;
+    rdfs:domain arch:Connector ;
+    rdfs:range code:AbstractCodeElement ;
+    rdfs:comment "Code element at the receiving end of the connector."@en .
+
+# ----------------------------------------------------------------------------
+# Datatype properties
+# ----------------------------------------------------------------------------
+arch:url a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "url"@en ;
+    rdfs:domain arch:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Location of the repository."@en .
+
+arch:primaryLanguage a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "primaryLanguage"@en ;
+    rdfs:domain arch:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Main programming language of the repository."@en .
+
+arch:styleRationale a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "styleRationale"@en ;
+    rdfs:domain arch:Repository ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Why the repository is considered an implementation of its style."@en .
+
+arch:connectorKind a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "connectorKind"@en ;
+    rdfs:domain arch:Connector ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Kind of interaction, for example request-response or shared-data-access."@en .
+
+arch:protocol a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "protocol"@en ;
+    rdfs:domain arch:Connector ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Protocol or mechanism of the interaction."@en .
+
+# ----------------------------------------------------------------------------
+# Styles (individuals)
+# ----------------------------------------------------------------------------
+arch:style_ClientServer a owl:NamedIndividual , arch:ArchitecturalStyle ;
+    rdfs:label "Client-Server"@en ;
+    rdfs:comment "Clients request services from servers over a well-defined interface; servers do not initiate interaction."@en .
+
+arch:style_Blackboard a owl:NamedIndividual , arch:ArchitecturalStyle ;
+    rdfs:label "Blackboard"@en ;
+    rdfs:comment "Independent knowledge sources cooperate by reading and writing a shared data store, the blackboard, while a controller selects which source acts next."@en .
+
+# ----------------------------------------------------------------------------
+# Roles (individuals)
+# ----------------------------------------------------------------------------
+arch:role_Client a owl:NamedIndividual , arch:ArchitecturalRole ;
+    rdfs:label "Client"@en ;
+    rdfs:comment "Initiates requests to a server."@en ;
+    arch:inStyle arch:style_ClientServer .
+
+arch:role_Server a owl:NamedIndividual , arch:ArchitecturalRole ;
+    rdfs:label "Server"@en ;
+    rdfs:comment "Provides services in response to client requests."@en ;
+    arch:inStyle arch:style_ClientServer .
+
+arch:role_ServiceInterface a owl:NamedIndividual , arch:ArchitecturalRole ;
+    rdfs:label "Service interface"@en ;
+    rdfs:comment "The contract through which clients use a server."@en ;
+    arch:inStyle arch:style_ClientServer .
+
+arch:role_Blackboard a owl:NamedIndividual , arch:ArchitecturalRole ;
+    rdfs:label "Blackboard"@en ;
+    rdfs:comment "The shared data store that knowledge sources read and write."@en ;
+    arch:inStyle arch:style_Blackboard .
+
+arch:role_KnowledgeSource a owl:NamedIndividual , arch:ArchitecturalRole ;
+    rdfs:label "Knowledge source"@en ;
+    rdfs:comment "An independent specialist that reads the blackboard and contributes results to it."@en ;
+    arch:inStyle arch:style_Blackboard .
+
+arch:role_Controller a owl:NamedIndividual , arch:ArchitecturalRole ;
+    rdfs:label "Controller"@en ;
+    rdfs:comment "Decides which knowledge source acts next, based on the state of the blackboard."@en ;
+    arch:inStyle arch:style_Blackboard .
