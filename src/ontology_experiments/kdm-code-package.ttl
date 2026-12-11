@@ -41,7 +41,7 @@
     rdfs:seeAlso <https://www.omg.org/spec/KDM/1.4> .
 
 # =============================================================================
-# Annotation vocabulary
+# Annotation
 # =============================================================================
 
 kdmx:specSection a owl:AnnotationProperty ;
@@ -65,7 +65,7 @@ dcterms:source a owl:AnnotationProperty .
 dcterms:rights a owl:AnnotationProperty .
 
 # =============================================================================
-# A. Stubs for packages the Code package depends on (Core, kdm, Action)
+# Core, kdm, Action
 # =============================================================================
 
 core:Element a owl:Class ;
@@ -197,10 +197,10 @@ core:inbound a owl:ObjectProperty ;
     kdmx:kdmPackage "Core" .
 
 # =============================================================================
-# B. Code package classes (spec sections 12.3 - 12.27)
+# Code package classes
 # =============================================================================
 
-# --- 12.3.1 CodeModel
+
 code:CodeModel a owl:Class ;
     rdfs:label "CodeModel"@en ;
     rdfs:subClassOf kdm:KDMModel ;
@@ -208,7 +208,7 @@ code:CodeModel a owl:Class ;
     kdmx:specSection "12.3.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.3.2 AbstractCodeElement
+
 code:AbstractCodeElement a owl:Class ;
     rdfs:label "AbstractCodeElement"@en ;
     rdfs:subClassOf core:KDMEntity ;
@@ -217,7 +217,7 @@ code:AbstractCodeElement a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specAbstract true .
 
-# --- 12.3.3 AbstractCodeRelationship
+
 code:AbstractCodeRelationship a owl:Class ;
     rdfs:label "AbstractCodeRelationship"@en ;
     rdfs:subClassOf core:KDMRelationship ;
@@ -226,7 +226,7 @@ code:AbstractCodeRelationship a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specAbstract true .
 
-# --- 12.3.4 CodeItem
+
 code:CodeItem a owl:Class ;
     rdfs:label "CodeItem"@en ;
     rdfs:subClassOf code:AbstractCodeElement ;
@@ -235,7 +235,7 @@ code:CodeItem a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specAbstract true .
 
-# --- 12.3.5 ComputationalObject
+
 code:ComputationalObject a owl:Class ;
     rdfs:label "ComputationalObject"@en ;
     rdfs:subClassOf code:CodeItem ;
@@ -244,7 +244,7 @@ code:ComputationalObject a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.3.6 Datatype
+
 code:Datatype a owl:Class ;
     rdfs:label "Datatype"@en ;
     rdfs:subClassOf code:CodeItem ;
@@ -253,7 +253,7 @@ code:Datatype a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.5.1 Module
+
 code:Module a owl:Class ;
     rdfs:label "Module"@en ;
     rdfs:subClassOf code:CodeItem ;
@@ -262,7 +262,7 @@ code:Module a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.5.2 CompilationUnit
+
 code:CompilationUnit a owl:Class ;
     rdfs:label "CompilationUnit"@en ;
     rdfs:subClassOf code:Module ;
@@ -270,7 +270,7 @@ code:CompilationUnit a owl:Class ;
     kdmx:specSection "12.5.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.5.3 SharedUnit
+
 code:SharedUnit a owl:Class ;
     rdfs:label "SharedUnit"@en ;
     rdfs:subClassOf code:CompilationUnit ;
@@ -278,7 +278,7 @@ code:SharedUnit a owl:Class ;
     kdmx:specSection "12.5.3" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.5.4 LanguageUnit
+
 code:LanguageUnit a owl:Class ;
     rdfs:label "LanguageUnit"@en ;
     rdfs:subClassOf code:Module ;
@@ -286,7 +286,7 @@ code:LanguageUnit a owl:Class ;
     kdmx:specSection "12.5.4" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.5.5 CodeAssembly
+
 code:CodeAssembly a owl:Class ;
     rdfs:label "CodeAssembly"@en ;
     rdfs:subClassOf code:Module ;
@@ -294,7 +294,7 @@ code:CodeAssembly a owl:Class ;
     kdmx:specSection "12.5.5" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.5.6 Package
+
 code:Package a owl:Class ;
     rdfs:label "Package"@en ;
     rdfs:subClassOf code:Module ;
@@ -302,7 +302,7 @@ code:Package a owl:Class ;
     kdmx:specSection "12.5.6" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.6.1 ControlElement
+
 code:ControlElement a owl:Class ;
     rdfs:label "ControlElement"@en ;
     rdfs:subClassOf code:ComputationalObject ;
@@ -311,7 +311,7 @@ code:ControlElement a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.6.2 CallableUnit
+
 code:CallableUnit a owl:Class ;
     rdfs:label "CallableUnit"@en ;
     rdfs:subClassOf code:ControlElement ;
@@ -319,7 +319,7 @@ code:CallableUnit a owl:Class ;
     kdmx:specSection "12.6.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.6.4 MethodUnit
+
 code:MethodUnit a owl:Class ;
     rdfs:label "MethodUnit"@en ;
     rdfs:subClassOf code:ControlElement ;
@@ -327,7 +327,7 @@ code:MethodUnit a owl:Class ;
     kdmx:specSection "12.6.4" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.7.1 DataElement
+
 code:DataElement a owl:Class ;
     rdfs:label "DataElement"@en ;
     rdfs:subClassOf code:ComputationalObject ;
@@ -337,7 +337,7 @@ code:DataElement a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.7.2 StorableUnit
+
 code:StorableUnit a owl:Class ;
     rdfs:label "StorableUnit"@en ;
     rdfs:subClassOf code:DataElement ;
@@ -345,7 +345,7 @@ code:StorableUnit a owl:Class ;
     kdmx:specSection "12.7.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.7.4 ItemUnit
+
 code:ItemUnit a owl:Class ;
     rdfs:label "ItemUnit"@en ;
     rdfs:subClassOf code:DataElement ;
@@ -353,7 +353,7 @@ code:ItemUnit a owl:Class ;
     kdmx:specSection "12.7.4" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.7.5 IndexUnit
+
 code:IndexUnit a owl:Class ;
     rdfs:label "IndexUnit"@en ;
     rdfs:subClassOf code:DataElement ;
@@ -361,7 +361,7 @@ code:IndexUnit a owl:Class ;
     kdmx:specSection "12.7.5" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.7.6 MemberUnit
+
 code:MemberUnit a owl:Class ;
     rdfs:label "MemberUnit"@en ;
     rdfs:subClassOf code:DataElement ;
@@ -369,7 +369,7 @@ code:MemberUnit a owl:Class ;
     kdmx:specSection "12.7.6" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.7.7 ParameterUnit
+
 code:ParameterUnit a owl:Class ;
     rdfs:label "ParameterUnit"@en ;
     rdfs:subClassOf code:DataElement ;
@@ -377,7 +377,7 @@ code:ParameterUnit a owl:Class ;
     kdmx:specSection "12.7.7" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.8.1 ValueElement
+
 code:ValueElement a owl:Class ;
     rdfs:label "ValueElement"@en ;
     rdfs:subClassOf code:DataElement ;
@@ -386,7 +386,7 @@ code:ValueElement a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.8.2 Value
+
 code:Value a owl:Class ;
     rdfs:label "Value"@en ;
     rdfs:subClassOf code:ValueElement ;
@@ -394,7 +394,7 @@ code:Value a owl:Class ;
     kdmx:specSection "12.8.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.8.3 ValueList
+
 code:ValueList a owl:Class ;
     rdfs:label "ValueList"@en ;
     rdfs:subClassOf code:ValueElement ;
@@ -403,7 +403,7 @@ code:ValueList a owl:Class ;
     kdmx:specSection "12.8.3" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.1 PrimitiveType
+
 code:PrimitiveType a owl:Class ;
     rdfs:label "PrimitiveType"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -412,7 +412,7 @@ code:PrimitiveType a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.10.2 BooleanType
+
 code:BooleanType a owl:Class ;
     rdfs:label "BooleanType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -420,7 +420,7 @@ code:BooleanType a owl:Class ;
     kdmx:specSection "12.10.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.3 CharType
+
 code:CharType a owl:Class ;
     rdfs:label "CharType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -428,7 +428,7 @@ code:CharType a owl:Class ;
     kdmx:specSection "12.10.3" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.4 OrdinalType
+
 code:OrdinalType a owl:Class ;
     rdfs:label "OrdinalType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -436,7 +436,7 @@ code:OrdinalType a owl:Class ;
     kdmx:specSection "12.10.4" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.5 DateType
+
 code:DateType a owl:Class ;
     rdfs:label "DateType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -444,7 +444,7 @@ code:DateType a owl:Class ;
     kdmx:specSection "12.10.5" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.6 TimeType
+
 code:TimeType a owl:Class ;
     rdfs:label "TimeType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -452,7 +452,7 @@ code:TimeType a owl:Class ;
     kdmx:specSection "12.10.6" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.7 IntegerType
+
 code:IntegerType a owl:Class ;
     rdfs:label "IntegerType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -460,7 +460,7 @@ code:IntegerType a owl:Class ;
     kdmx:specSection "12.10.7" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.8 DecimalType
+
 code:DecimalType a owl:Class ;
     rdfs:label "DecimalType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -468,7 +468,7 @@ code:DecimalType a owl:Class ;
     kdmx:specSection "12.10.8" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.9 ScaledType
+
 code:ScaledType a owl:Class ;
     rdfs:label "ScaledType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -476,7 +476,7 @@ code:ScaledType a owl:Class ;
     kdmx:specSection "12.10.9" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.10 FloatType
+
 code:FloatType a owl:Class ;
     rdfs:label "FloatType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -484,7 +484,7 @@ code:FloatType a owl:Class ;
     kdmx:specSection "12.10.10" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.11 VoidType
+
 code:VoidType a owl:Class ;
     rdfs:label "VoidType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -492,7 +492,7 @@ code:VoidType a owl:Class ;
     kdmx:specSection "12.10.11" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.12 StringType
+
 code:StringType a owl:Class ;
     rdfs:label "StringType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -500,7 +500,7 @@ code:StringType a owl:Class ;
     kdmx:specSection "12.10.12" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.13 BitType
+
 code:BitType a owl:Class ;
     rdfs:label "BitType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -508,7 +508,7 @@ code:BitType a owl:Class ;
     kdmx:specSection "12.10.13" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.14 BitstringType
+
 code:BitstringType a owl:Class ;
     rdfs:label "BitstringType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -516,7 +516,7 @@ code:BitstringType a owl:Class ;
     kdmx:specSection "12.10.14" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.15 OctetType
+
 code:OctetType a owl:Class ;
     rdfs:label "OctetType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -524,7 +524,7 @@ code:OctetType a owl:Class ;
     kdmx:specSection "12.10.15" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.10.16 OctetstringType
+
 code:OctetstringType a owl:Class ;
     rdfs:label "OctetstringType"@en ;
     rdfs:subClassOf code:PrimitiveType ;
@@ -532,7 +532,7 @@ code:OctetstringType a owl:Class ;
     kdmx:specSection "12.10.16" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.11.1 EnumeratedType
+
 code:EnumeratedType a owl:Class ;
     rdfs:label "EnumeratedType"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -541,7 +541,7 @@ code:EnumeratedType a owl:Class ;
     kdmx:specSection "12.11.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.12.1 CompositeType
+
 code:CompositeType a owl:Class ;
     rdfs:label "CompositeType"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -551,7 +551,7 @@ code:CompositeType a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.12.2 ChoiceType
+
 code:ChoiceType a owl:Class ;
     rdfs:label "ChoiceType"@en ;
     rdfs:subClassOf code:CompositeType ;
@@ -559,7 +559,7 @@ code:ChoiceType a owl:Class ;
     kdmx:specSection "12.12.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.12.3 RecordType
+
 code:RecordType a owl:Class ;
     rdfs:label "RecordType"@en ;
     rdfs:subClassOf code:CompositeType ;
@@ -567,7 +567,7 @@ code:RecordType a owl:Class ;
     kdmx:specSection "12.12.3" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.13.1 DerivedType
+
 code:DerivedType a owl:Class ;
     rdfs:label "DerivedType"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -577,7 +577,7 @@ code:DerivedType a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.13.2 ArrayType
+
 code:ArrayType a owl:Class ;
     rdfs:label "ArrayType"@en ;
     rdfs:subClassOf code:DerivedType ;
@@ -586,7 +586,7 @@ code:ArrayType a owl:Class ;
     kdmx:specSection "12.13.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.13.3 PointerType
+
 code:PointerType a owl:Class ;
     rdfs:label "PointerType"@en ;
     rdfs:subClassOf code:DerivedType ;
@@ -594,7 +594,7 @@ code:PointerType a owl:Class ;
     kdmx:specSection "12.13.3" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.13.4 RangeType
+
 code:RangeType a owl:Class ;
     rdfs:label "RangeType"@en ;
     rdfs:subClassOf code:DerivedType ;
@@ -604,7 +604,7 @@ code:RangeType a owl:Class ;
     kdmx:specSection "12.13.4" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.13.5 BagType
+
 code:BagType a owl:Class ;
     rdfs:label "BagType"@en ;
     rdfs:subClassOf code:DerivedType ;
@@ -612,7 +612,7 @@ code:BagType a owl:Class ;
     kdmx:specSection "12.13.5" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.13.6 SetType
+
 code:SetType a owl:Class ;
     rdfs:label "SetType"@en ;
     rdfs:subClassOf code:DerivedType ;
@@ -620,7 +620,7 @@ code:SetType a owl:Class ;
     kdmx:specSection "12.13.6" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.13.7 SequenceType
+
 code:SequenceType a owl:Class ;
     rdfs:label "SequenceType"@en ;
     rdfs:subClassOf code:DerivedType ;
@@ -628,7 +628,7 @@ code:SequenceType a owl:Class ;
     kdmx:specSection "12.13.7" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.14.1 Signature
+
 code:Signature a owl:Class ;
     rdfs:label "Signature"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -637,7 +637,7 @@ code:Signature a owl:Class ;
     kdmx:specSection "12.14.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.15.1 DefinedType
+
 code:DefinedType a owl:Class ;
     rdfs:label "DefinedType"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -647,7 +647,7 @@ code:DefinedType a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.15.2 TypeUnit
+
 code:TypeUnit a owl:Class ;
     rdfs:label "TypeUnit"@en ;
     rdfs:subClassOf code:DefinedType ;
@@ -655,7 +655,7 @@ code:TypeUnit a owl:Class ;
     kdmx:specSection "12.15.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.15.3 SynonymUnit
+
 code:SynonymUnit a owl:Class ;
     rdfs:label "SynonymUnit"@en ;
     rdfs:subClassOf code:DefinedType ;
@@ -665,7 +665,7 @@ code:SynonymUnit a owl:Class ;
     kdmx:specSection "12.15.3" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.16.1 ClassUnit
+
 code:ClassUnit a owl:Class ;
     rdfs:label "ClassUnit"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -673,7 +673,7 @@ code:ClassUnit a owl:Class ;
     kdmx:specSection "12.16.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.16.2 InterfaceUnit
+
 code:InterfaceUnit a owl:Class ;
     rdfs:label "InterfaceUnit"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -681,7 +681,7 @@ code:InterfaceUnit a owl:Class ;
     kdmx:specSection "12.16.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.17.1 TemplateElement
+
 code:TemplateElement a owl:Class ;
     rdfs:label "TemplateElement"@en ;
     rdfs:subClassOf code:Datatype ;
@@ -690,7 +690,7 @@ code:TemplateElement a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.17.2 TemplateUnit
+
 code:TemplateUnit a owl:Class ;
     rdfs:label "TemplateUnit"@en ;
     rdfs:subClassOf code:TemplateElement ;
@@ -698,7 +698,7 @@ code:TemplateUnit a owl:Class ;
     kdmx:specSection "12.17.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.17.3 TemplateParameter
+
 code:TemplateParameter a owl:Class ;
     rdfs:label "TemplateParameter"@en ;
     rdfs:subClassOf code:TemplateElement ;
@@ -707,7 +707,7 @@ code:TemplateParameter a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:reviewNote "Description inferred from the class name and its place in the hierarchy; check section 12.17.3."@en .
 
-# --- 12.17.4 TemplateType
+
 code:TemplateType a owl:Class ;
     rdfs:label "TemplateType"@en ;
     rdfs:subClassOf code:TemplateElement ;
@@ -716,7 +716,7 @@ code:TemplateType a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:reviewNote "Exact semantics not captured here; consult section 12.17.4."@en .
 
-# --- 12.22.1 PreprocessorDirective
+
 code:PreprocessorDirective a owl:Class ;
     rdfs:label "PreprocessorDirective"@en ;
     rdfs:subClassOf code:AbstractCodeElement ;
@@ -726,7 +726,7 @@ code:PreprocessorDirective a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.22.2 MacroUnit
+
 code:MacroUnit a owl:Class ;
     rdfs:label "MacroUnit"@en ;
     rdfs:subClassOf code:PreprocessorDirective ;
@@ -734,7 +734,7 @@ code:MacroUnit a owl:Class ;
     kdmx:specSection "12.22.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.22.4 MacroDirective
+
 code:MacroDirective a owl:Class ;
     rdfs:label "MacroDirective"@en ;
     rdfs:subClassOf code:PreprocessorDirective ;
@@ -743,7 +743,7 @@ code:MacroDirective a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:reviewNote "Distinction from MacroUnit inferred; check sections 12.22.2 and 12.22.4."@en .
 
-# --- 12.22.5 IncludeDirective
+
 code:IncludeDirective a owl:Class ;
     rdfs:label "IncludeDirective"@en ;
     rdfs:subClassOf code:PreprocessorDirective ;
@@ -751,7 +751,7 @@ code:IncludeDirective a owl:Class ;
     kdmx:specSection "12.22.5" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.22.6 ConditionalDirective
+
 code:ConditionalDirective a owl:Class ;
     rdfs:label "ConditionalDirective"@en ;
     rdfs:subClassOf code:PreprocessorDirective ;
@@ -759,7 +759,7 @@ code:ConditionalDirective a owl:Class ;
     kdmx:specSection "12.22.6" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.24.1 CommentUnit
+
 code:CommentUnit a owl:Class ;
     rdfs:label "CommentUnit"@en ;
     rdfs:subClassOf core:ModelElement ;
@@ -767,7 +767,7 @@ code:CommentUnit a owl:Class ;
     kdmx:specSection "12.24.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.25.1 Namespace
+
 code:Namespace a owl:Class ;
     rdfs:label "Namespace"@en ;
     rdfs:subClassOf code:CodeItem ;
@@ -778,7 +778,7 @@ code:Namespace a owl:Class ;
     kdmx:specSection "12.25.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.27.1 CodeElement
+
 code:CodeElement a owl:Class ;
     rdfs:label "CodeElement"@en ;
     rdfs:subClassOf code:CodeItem ;
@@ -787,7 +787,7 @@ code:CodeElement a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.27.2 CodeRelationship
+
 code:CodeRelationship a owl:Class ;
     rdfs:label "CodeRelationship"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -798,7 +798,7 @@ code:CodeRelationship a owl:Class ;
     kdmx:kdmPackage "Code" ;
     kdmx:specGeneric true .
 
-# --- 12.18.1 InstanceOf
+
 code:InstanceOf a owl:Class ;
     rdfs:label "InstanceOf"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -808,7 +808,7 @@ code:InstanceOf a owl:Class ;
     kdmx:specSection "12.18.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.18.2 ParameterTo
+
 code:ParameterTo a owl:Class ;
     rdfs:label "ParameterTo"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -818,7 +818,7 @@ code:ParameterTo a owl:Class ;
     kdmx:specSection "12.18.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.19.1 Implements
+
 code:Implements a owl:Class ;
     rdfs:label "Implements"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -828,7 +828,7 @@ code:Implements a owl:Class ;
     kdmx:specSection "12.19.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.19.2 ImplementationOf
+
 code:ImplementationOf a owl:Class ;
     rdfs:label "ImplementationOf"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -838,7 +838,7 @@ code:ImplementationOf a owl:Class ;
     kdmx:specSection "12.19.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.20.1 HasType
+
 code:HasType a owl:Class ;
     rdfs:label "HasType"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -848,7 +848,7 @@ code:HasType a owl:Class ;
     kdmx:specSection "12.20.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.20.2 HasValue
+
 code:HasValue a owl:Class ;
     rdfs:label "HasValue"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -858,7 +858,7 @@ code:HasValue a owl:Class ;
     kdmx:specSection "12.20.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.21.1 Extends
+
 code:Extends a owl:Class ;
     rdfs:label "Extends"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -868,7 +868,7 @@ code:Extends a owl:Class ;
     kdmx:specSection "12.21.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.23.1 Expands
+
 code:Expands a owl:Class ;
     rdfs:label "Expands"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -878,7 +878,7 @@ code:Expands a owl:Class ;
     kdmx:specSection "12.23.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.23.2 GeneratedFrom
+
 code:GeneratedFrom a owl:Class ;
     rdfs:label "GeneratedFrom"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -888,7 +888,7 @@ code:GeneratedFrom a owl:Class ;
     kdmx:specSection "12.23.2" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.23.3 Includes
+
 code:Includes a owl:Class ;
     rdfs:label "Includes"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -898,7 +898,7 @@ code:Includes a owl:Class ;
     kdmx:specSection "12.23.3" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.23.4 VariantTo
+
 code:VariantTo a owl:Class ;
     rdfs:label "VariantTo"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -908,7 +908,7 @@ code:VariantTo a owl:Class ;
     kdmx:specSection "12.23.4" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.23.5 Redefines
+
 code:Redefines a owl:Class ;
     rdfs:label "Redefines"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -918,7 +918,7 @@ code:Redefines a owl:Class ;
     kdmx:specSection "12.23.5" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.26.1 VisibleIn
+
 code:VisibleIn a owl:Class ;
     rdfs:label "VisibleIn"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -928,7 +928,7 @@ code:VisibleIn a owl:Class ;
     kdmx:specSection "12.26.1" ;
     kdmx:kdmPackage "Code" .
 
-# --- 12.26.2 Imports
+
 code:Imports a owl:Class ;
     rdfs:label "Imports"@en ;
     rdfs:subClassOf code:AbstractCodeRelationship ;
@@ -940,7 +940,7 @@ code:Imports a owl:Class ;
 
 
 # =============================================================================
-# C. Enumerations (closed)
+# Enumerations
 # =============================================================================
 
 code:CallableKind a owl:Class ;
@@ -1200,7 +1200,7 @@ code:MacroKind_unknown a owl:NamedIndividual ;
 
 
 # =============================================================================
-# D. Object properties (owned association ends and enumeration-valued attributes)
+# Object properties
 # =============================================================================
 
 code:codeElement a owl:ObjectProperty ;
@@ -1364,7 +1364,7 @@ code:exportKind a owl:ObjectProperty ;
 
 
 # =============================================================================
-# E. Datatype properties (attributes)
+# Datatype properties
 # =============================================================================
 
 code:text a owl:DatatypeProperty ;
@@ -1444,7 +1444,7 @@ code:isVirtual a owl:DatatypeProperty ;
 
 
 # =============================================================================
-# F. Sibling disjointness (optional; single-classification of KDM instances)
+# Sibling disjointness
 # =============================================================================
 
 core:KDMEntity owl:disjointWith core:KDMRelationship .
